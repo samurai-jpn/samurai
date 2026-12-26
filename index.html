@@ -150,6 +150,9 @@ body.hasface{overflow:hidden}.hello{display:flex;gap:10px;align-items:baseline;f
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.dcard{display:flex;flex-direction:column;gap:4px;text-align:left;border-radius:16px;min-width:0}.dcard b{font:900 1.8rem var(--jp);color:var(--ac)}.dcard span{font-size:.8rem;color:var(--mute,inherit)}
 .kin{font:inherit;font-size:1.3rem;width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--fg)}select{font:inherit;padding:10px;border-radius:12px;background:var(--card);color:var(--fg);border:1px solid var(--line);width:100%}
 .listen{font-size:1.2rem;padding:18px 26px}.clock{margin-left:auto}.star{font-size:1.2rem}.star[aria-pressed=true]{color:#e8a200}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-weight:700}.gbtn b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#4285f4;font-size:1.05rem}
+.lrow{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}.lrow b{width:2rem}.lrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lrow.me{background:var(--okbg);border-radius:12px;font-weight:700}
+.fbk{display:flex;flex-direction:column;gap:8px}.fbk .tg{text-align:center}
 .top{display:flex;gap:8px;align-items:center;margin-bottom:12px}.logo{margin-right:auto;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--card) 90%,transparent);border-radius:99px;padding:5px 14px 5px 8px;min-width:0}
 .logo b{font:900 1rem var(--jp);background:var(--ac);color:var(--acfg);border-radius:99px;padding:3px 8px;white-space:nowrap}.logo span{font-weight:800;font-size:.92rem}
 .tp{flex:none;border-radius:99px;padding:6px 11px;min-height:40px;font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums}
@@ -325,7 +328,7 @@ const TABS=[['home','家','Bosh sahifa'],['discover','旅','Kashfiyot'],['learn'
 function nav(){let n=document.querySelector('nav');if(!n){n=$('nav',{'aria-label':'Asosiy menyu'});document.body.append(n)}n.textContent='';
   n.append($('div',{class:'brand'},'侍 Samurai',$('small',{},'Har kuni bir zarba — qilich shunday charxlanadi.')),...TABS.map(([k,i,l])=>{const b=$('button',{on:()=>{tab=k;home();scrollTo(0,0)}},$('b',{lang:'ja','aria-hidden':'true'},i),l);if(tab===k)b.setAttribute('aria-current','page');return b}))}
 const rerender=()=>{const y=scrollY;home();scrollTo(0,y)};
-function home(){ses=null;keep();setFocus(false);nav();app.textContent='';topbar();({home:()=>{app.append(hello()||'');vHome();homeExtra()},discover:vDiscover,learn:vAcademy,practice:()=>{vPractice();app.append($('div',{class:'card'},$('h2',{},'休 Bir lahza tanaffus'),$('div',{class:'row'},$('button',{on:()=>{tab='relax';home();scrollTo(0,0)}},'Xonani tanlash'))))},profile:vProfile,relax:vRelax,samurai:vSam,search:vSearch})[tab]()}
+function home(){ses=null;keep();setFocus(false);nav();app.textContent='';topbar();({home:()=>{app.append(hello()||'');vHome();if(cloud.on&&!cloud.user&&G.xp>=50)app.append(accountCard());homeExtra()},discover:vDiscover,learn:vAcademy,practice:()=>{vPractice();app.append($('div',{class:'card'},$('h2',{},'休 Bir lahza tanaffus'),$('div',{class:'row'},$('button',{on:()=>{tab='relax';home();scrollTo(0,0)}},'Xonani tanlash'))))},profile:vProfile,relax:vRelax,samurai:vSam,search:vSearch})[tab]()}
 const head=(t,sub,chip)=>$('div',{class:'head'},$('div',{},$('h1',{},t),$('div',{class:'mute'},sub)),chip?$('span',{class:'chip',lang:'ja'},chip):null);
 const stat=(v,l)=>$('div',{class:'stat'},$('b',{},String(v)),$('span',{},l));
 const meter=p=>{const i=$('i');i.style.width=Math.min(100,p)+'%';return $('span',{class:'bar'},i)};
@@ -394,6 +397,8 @@ function vSettings(){
     group('Kunlik maqsad','goal',[[30,'30 ball'],[50,'50 ball'],[100,'100 ball'],[200,'200 ball']]),
     $('p',{class:'credit'},'Chiziqlar: KanjiVG, © Ulrich Apel (CC BY-SA 3.0). Rasmlar: Twemoji (CC BY 4.0). Ovoz: Open JTalk sintezatori.'));
 }
+/* profil tepasiga hisob va reyting */
+const profile0=vProfile;vProfile=function(){profile0();const h=app.querySelector('.head'),cards=[accountCard(),boardCard()].filter(Boolean);h?h.after(...cards):app.append(...cards)};
 /* sozlamalar oxiriga profil va fikrlar */
 const settings0=vSettings;vSettings=function(){settings0();const c=app.querySelector('.credit');installCard();feedbackCards();if(c)app.append(c)};
 /* avval xato/yangi, keyin eskilar; har safar 20 ta */
@@ -807,9 +812,109 @@ function installCard(){
   app.append($('div',{class:'card'},$('h2',{},"📲 Ilova sifatida o'rnatish"),$('p',{},'Bosh ekranda belgi paydo bo\'ladi va internetsiz ham ishlaydi.'),
     installEv?$('button',{class:'pri',on:async()=>{installEv.prompt();await installEv.userChoice;installEv=null;rerender()}},"O'rnatish"):$('p',{class:'mute'},ios?'iPhone: Safari’da «Ulashish» tugmasi → «Bosh ekranga qo\'shish».':'Brauzer menyusida «Ilovani o\'rnatish» yoki «Bosh ekranga qo\'shish»ni bosing.')));
 }
+/* ===== Google bilan kirish, umumiy natija, reyting (faqat o'z saytida) ===== */
+/* Bu sozlama maxfiy emas: ma'lumotni Firestore qoidalari himoya qiladi (firestore.rules) */
+const FB_CFG={apiKey:'AIzaSyAEVCxPbG0xjbL4yuZEru6dEb2beFVK2hI',authDomain:'samurai-jpn.firebaseapp.com',projectId:'samurai-jpn',storageBucket:'samurai-jpn.firebasestorage.app',messagingSenderId:'823450613270',appId:'1:823450613270:web:4fb2bf603ef34645d26737'};
+const FB_SRC='https://www.gstatic.com/firebasejs/13.5.1/';
+const cloud={on:OWN,ready:false,user:null,state:'',db:null,auth:null,t:0,busy:false,again:false};
+const readLS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const writeLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* bulutdagi natijani shu qurilmadagisiga qo'shadi; takror chaqirilsa ham natija o'zgarmaydi */
+function cloudMerge(r){
+  for(const id in r.P||{}){const a=r.P[id],b=P[id];if(!b||(a[2]||0)>(b[2]||0))P[id]=a}
+  const g=r.G||{};
+  if((g.xp||0)>G.xp)G.xp=g.xp;
+  if((g.last||'')>(G.last||'')){G.last=g.last;G.days=g.days}else if(g.last===G.last)G.days=Math.max(G.days||0,g.days||0);
+  for(const k in g.daily||{})G.daily[k]=Math.max(G.daily[k]||0,g.daily[k]);
+  for(const d of Object.keys(G.daily).sort().slice(0,-14))delete G.daily[d];
+  if((g.st||0)>(G.st||0)){for(const k of ['season','fx','goal','lang','theme','star','lbHide','st'])if(g[k]!==undefined)G[k]=g[k]}
+  for(const k in g.time||{}){G.time=G.time||{};G.time[k]=Math.max(G.time[k]||0,g.time[k])}
+  for(const k in g.best||{}){G.best=G.best||{};G.best[k]=Math.max(G.best[k]||0,g.best[k])}
+  for(const k of ['seen','fav'])if(g[k])G[k]=[...new Set([...(G[k]||[]),...g[k]])];
+  G.faceXP=G.faceXP||g.faceXP;
+  samMerge(g.sam);
+  if(g.profile&&(!G.profile||(g.profile.at||0)>(G.profile.at||0)))G.profile=g.profile;
+  if(r.H)mergeH(r.H);
+}
+const persist=()=>{writeLS('kj',P);writeLS('kjg',G);writeLS('kjh',H)};
+
+async function cloudSync(){
+  if(!cloud.user||!cloud.db)return;
+  if(cloud.busy){cloud.again=true;return}
+  cloud.busy=true;const uid=cloud.user.uid;
+  try{
+    const ref=cloud.db.collection('users').doc(uid),lb=cloud.db.collection('board').doc(uid);
+    await cloud.db.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      if(snap.exists){try{cloudMerge(JSON.parse(snap.data().data))}catch(e){if(e instanceof SyntaxError)console.warn('bulut',e);else throw e}}
+      tx.set(ref,{data:JSON.stringify({P,G,H}),at:Date.now()});
+      if(G.lbHide)tx.delete(lb);
+      else tx.set(lb,{name:(G.profile?.name||cloud.user.displayName||'Samurai').slice(0,30),xp:Math.round(G.xp||0),at:Date.now()});
+    });
+    persist();cloud.state='Saqlandi ☁️';sync="Natijalar Google hisobingizda saqlanadi.";
+    if(G.profile?.v){document.querySelector('.face')?.remove();document.body.classList.remove('hasface')}
+    applyLang();if(!ses&&!document.querySelector('.face')&&!document.activeElement?.matches('input,textarea,select'))rerender();
+  }catch(e){console.warn('bulut',e);cloud.state=e?.code==='permission-denied'?"Bulut ruxsat bermadi: Firestore qoidalarini tekshiring.":"Bulutga ulanib bo'lmadi. Natija shu qurilmada turibdi."}
+  cloud.busy=false;if(cloud.again){cloud.again=false;cloudSoon()}
+}
+const cloudSoon=()=>{if(!cloud.user)return;clearTimeout(cloud.t);cloud.t=setTimeout(cloudSync,4000)};
+
+/* boshqa akkaunt kirsa, oldingi odamning natijasi unga qo'shilib ketmasin */
+function claimDevice(uid){
+  const old=readLS('kjuid','');writeLS('kjuid',uid);
+  if(old&&old!==uid){for(const k of ['kj','kjg','kjh','kjv'])try{localStorage.removeItem(k)}catch(e){}location.reload();return false}
+  return true;
+}
+const addScript=src=>new Promise((y,n)=>{const s=document.createElement('script');s.src=src;s.onload=y;s.onerror=()=>{s.remove();n()};document.head.append(s)});
+let cloudStarting=null;
+function cloudStart(){
+  if(!cloud.on)return Promise.resolve();
+  return cloudStarting=cloudStarting||(async()=>{
+    if(!window.firebase)for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'])await addScript(FB_SRC+f);
+    if(!firebase.apps.length)firebase.initializeApp(FB_CFG);
+    cloud.auth=firebase.auth();cloud.db=firebase.firestore();cloud.ready=true;
+    cloud.auth.onAuthStateChanged(u=>{cloud.user=u;cloud.state=u?'Yuklanmoqda…':'';if(!u)sync="Natijalar shu brauzerda saqlanadi.";if(u&&claimDevice(u.uid))cloudSync();else if(!ses&&tab==='profile')rerender()});
+  })().catch(()=>{cloudStarting=null;cloud.state="Internet yo'q: kirish keyinroq ishlaydi."});
+}
+/* tugma bosilganda oyna bloklanmasligi uchun kutubxona oldindan yuklangan bo'ladi */
+function signIn(out){
+  const say=t=>{cloud.state=t;if(out)out.textContent=t};
+  if(!cloud.ready){say('Ulanmoqda… bir ozdan keyin yana bosing.');cloudStart();return}
+  say('Google oynasi ochilmoqda…');
+  cloud.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(()=>say('')).catch(e=>say(
+    e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'?'Kirish bekor qilindi.':
+    "Kirib bo'lmadi. Saytni Chrome yoki Safari’da oching (Telegram va Instagram ichida Google kirishi ishlamaydi)."));
+}
+async function signOutCloud(){await cloudSync();await cloud.auth.signOut();rerender()}
+function googleBtn(label){
+  const msg=$('p',{class:'mute','aria-live':'polite'});
+  return $('div',{},$('button',{class:'gbtn',on:()=>signIn(msg)},$('b',{},'G'),label||'Google bilan kirish'),msg)}
+
+function accountCard(){
+  if(!cloud.on)return null;
+  const u=cloud.user;
+  if(!u)return $('div',{class:'card'},$('h2',{},'☁️ Natijangizni saqlang'),$('p',{},`${G.xp||0} ballingiz hozir faqat shu qurilmada. Google bilan kirsangiz, telefon va laptopda bir xil bo'ladi.`),googleBtn(),cloud.state?$('p',{class:'mute'},cloud.state):null);
+  return $('div',{class:'card'},$('h2',{},'☁️ Hisob'),$('p',{},u.displayName||u.email||''),$('p',{class:'mute'},cloud.state),
+    $('div',{class:'row'},$('button',{on:cloudSync},'Hozir saqlash'),$('button',{on:signOutCloud},'Chiqish')),
+    $('button',{class:'seg','aria-pressed':!G.lbHide,on:()=>{G.lbHide=!G.lbHide;G.st=Date.now();saveG();cloudSync();rerender()}},G.lbHide?"Reytingda ko'rinmayapman":"Reytingda ko'rinaman"));
+}
+function boardCard(){
+  if(!cloud.on||!cloud.user)return null;
+  const list=$('div',{class:'list'},$('p',{class:'mute'},'Yuklanmoqda…'));
+  cloud.db.collection('board').orderBy('xp','desc').limit(20).get().then(q=>{list.textContent='';let k=0;
+    q.forEach(d=>{const v=d.data();k++;list.append($('div',{class:'lrow'+(d.id===cloud.user.uid?' me':'')},$('b',{},k<4?['🥇','🥈','🥉'][k-1]:String(k)),$('span',{},String(v.name)),$('strong',{},`${Number(v.xp)||0} ball`)))});
+    if(!k)list.append($('p',{},"Hali hech kim yo'q. Birinchi bo'ling!"))}).catch(()=>{list.textContent="Reytingni yuklab bo'lmadi."});
+  return $('div',{class:'card'},$('h2',{},'🏆 Reyting'),list);
+}
+
+if(cloud.on){
+  const flush0=flush;flush=function(){cloudSoon();return flush0()};
+  document.addEventListener('visibilitychange',()=>{if(cloud.user)cloudSync()});
+  addEventListener('online',()=>{cloudStart();cloudSync()});
+  setTimeout(cloudStart,300);
+}
 /* ===== kirish oynasi, fikr yuborish, qolgan joyni tiklash ===== */
-/* Telegramga avtomatik yuborish uchun Apps Script havolasini shu yerga qo'ying (telegram.gs) */
-const FEEDBACK_URL='';
 const BOT='Samurai_Feedback_bot';
 const LEVELS=[['new','Endi boshlayapman'],['some','Biroz bilaman'],['n5','N5 va undan yuqori']];
 const ART=(()=>{const petal=(x,y,r,o)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.6}" fill="#ffc4d4" opacity="${o}" transform="rotate(${x%70} ${x} ${y})"/>`;
@@ -843,7 +948,8 @@ function face(edit){
     $('p',{},'O\'yin kabi mashqlar bilan kanji ustasiga aylaning.'),
     cta('⚔️ Sinab ko\'raman',quiz),
     $('div',{class:'fstats'},...[['220','kanji'],['20','bo\'lim'],['208','kana belgi'],['3','til']].map(([n,l])=>$('div',{},$('b',{},n),$('span',{},l)))),
-    $('button',{class:'flink',on:form},'Sinovsiz ro\'yxatdan o\'tish'));
+    $('button',{class:'flink',on:form},'Sinovsiz ro\'yxatdan o\'tish'),
+    cloud.on?googleBtn('Hisobim bor: Google bilan kirish'):null);
   const quiz=()=>{const msg=$('p',{class:'fmsg','aria-live':'polite'},'Rasmga o\'xshaydi. Sizningcha, bu nima?'),big=$('div',{class:'fbig',lang:'ja'},'山');let done=false;
     const opts=$('div',{class:'fopts'},...[['🌊 Daryo',0],['⛰️ Tog\'',1],['🔥 Olov',0],['🌳 Daraxt',0]].map(([t,ok])=>$('button',{on:e=>{if(done)return;
       if(!ok){e.currentTarget.classList.add('no');msg.textContent='Yaqin! Uchta cho\'qqiga yana qarang 👀';return}
@@ -870,22 +976,14 @@ function face(edit){
 }
 const hello=()=>G.profile?$('div',{class:'hello'},$('b',{lang:'ja'},'こんにちは'),$('span',{},`Salom, ${G.profile.name}!`)):null;
 
-let fbDraft='',fbKind='Taklif';
+/* tugma bosilsa Telegram tayyor shablon bilan ochiladi */
+const FB_KINDS=[['💡','Taklif','Mening taklifim: '],['💬','Fikr','Mening fikrim: '],['🐞','Xatolik','Qaysi bo\'limda, nima ishlamadi: ']];
 function feedbackCards(){
-  const area=$('textarea',{rows:'4',maxlength:'1000',placeholder:'Nimani yaxshilash kerak? Nima yoqdi yoki ishlamadi?','aria-label':'Fikringiz'}),out=$('div',{'aria-live':'polite'});
-  area.value=fbDraft;area.addEventListener('input',()=>fbDraft=area.value);
-  const kinds=$('div',{class:'row'},...['Taklif','Fikr','Xatolik'].map(k=>$('button',{class:'seg','aria-pressed':fbKind===k,on:e=>{fbKind=k;[...kinds.children].forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget))}},k)));
-  const send=async()=>{const t=area.value.trim();out.textContent='';if(!t){out.append($('p',{},'Avval fikringizni yozing.'));return}
-    const p=G.profile||{},msg=`Samurai · ${fbKind}\nIsm: ${p.name||'-'} ${p.user||''}\nDaraja: ${(LEVELS.find(l=>l[0]===p.level)||[0,'-'])[1]}\n\n${t}`;
-    if(FEEDBACK_URL&&!window.claude){
-      try{await fetch(FEEDBACK_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({text:msg})});fbDraft=area.value='';out.append($('p',{},'ありがとう! Fikringiz jo\'natildi.'));return}
-      catch(e){out.append($('p',{},'Internet orqali yuborib bo\'lmadi.'))}}
-    let copied=true;try{await navigator.clipboard.writeText(msg)}catch(e){copied=false}
-    if(!copied){const c=$('textarea',{rows:'6',readonly:'','aria-label':'Yuboriladigan matn'});c.value=msg;out.append(c)}
-    out.append($('p',{},copied?'Matn nusxalandi. Botni oching, «Start» bosing, matnni qo\'yib yuboring.':'Quyidagi matnni nusxalab, botga yuboring.'),
-      $('a',{class:'tg',href:`https://t.me/${BOT}?text=${encodeURIComponent(msg)}`,target:'_blank',rel:'noopener'},'✈️ Telegram botni ochish'))};
-  app.append($('div',{class:'card'},$('h2',{},'Profil'),$('p',{},G.profile?`${G.profile.name} ${G.profile.user}`:'Ism kiritilmagan'),$('button',{on:()=>face(true)},'Ismni o\'zgartirish')),
-    $('div',{class:'card'},$('h2',{},'💬 Taklif va fikrlar'),kinds,area,$('button',{class:'pri',on:send},'Yuborish'),out));
+  const p=G.profile||{},head=k=>`Samurai · ${k}\nIsm: ${p.name||'-'}${p.user?' ('+p.user+')':''}\n\n`;
+  app.append($('div',{class:'card'},$('h2',{},'Profil'),$('p',{},p.name?`${p.name} ${p.user||''}`:'Ism kiritilmagan'),$('button',{on:()=>face(true)},'Ismni o\'zgartirish')),
+    $('div',{class:'card'},$('h2',{},'💬 Taklif va fikrlar'),$('p',{},'Tugmani bosing: Telegram tayyor shablon bilan ochiladi. Yozib, yuboring.'),
+      $('div',{class:'fbk'},...FB_KINDS.map(([i,k,t])=>$('a',{class:'tg',href:`https://t.me/${BOT}?text=${encodeURIComponent(head(k)+t)}`,target:'_blank',rel:'noopener'},`${i} ${k}`))),
+      $('p',{class:'mute'},'Birinchi marta «Start» tugmasi chiqsa, bosing va ilovaga qaytib tugmani yana bir marta bosing.')));
 }
 
 /* qayerda qolganini eslab qolish */
