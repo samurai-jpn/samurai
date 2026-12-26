@@ -147,6 +147,9 @@ nav button{min-width:0;padding-left:2px;padding-right:2px;font-size:.7rem}
 @media(prefers-reduced-motion:reduce){.fpetal,.tw,.face button.fcta{animation:none}.fpetal{display:none}}
 textarea{font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%;box-sizing:border-box;margin:8px 0;resize:vertical}
 body.hasface{overflow:hidden}.hello{display:flex;gap:10px;align-items:baseline;font-size:1.15rem;font-weight:700;margin:4px 0}.tg{display:inline-block;padding:12px 16px;border-radius:12px;background:#2486c9;color:#fff;text-decoration:none;font-weight:700}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.dcard{display:flex;flex-direction:column;gap:4px;text-align:left;border-radius:16px;min-width:0}.dcard b{font:900 1.8rem var(--jp);color:var(--ac)}.dcard span{font-size:.8rem;color:var(--mute,inherit)}
+.kin{font:inherit;font-size:1.3rem;width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--fg)}select{font:inherit;padding:10px;border-radius:12px;background:var(--card);color:var(--fg);border:1px solid var(--line);width:100%}
+.listen{font-size:1.2rem;padding:18px 26px}.clock{margin-left:auto}.star{font-size:1.2rem}.star[aria-pressed=true]{color:#e8a200}
 .top{display:flex;gap:8px;align-items:center;margin-bottom:12px}.logo{margin-right:auto;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--card) 90%,transparent);border-radius:99px;padding:5px 14px 5px 8px;min-width:0}
 .logo b{font:900 1rem var(--jp);background:var(--ac);color:var(--acfg);border-radius:99px;padding:3px 8px;white-space:nowrap}.logo span{font-weight:800;font-size:.92rem}
 .tp{flex:none;border-radius:99px;padding:6px 11px;min-height:40px;font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums}
@@ -322,7 +325,7 @@ const TABS=[['home','家','Bosh sahifa'],['discover','旅','Kashfiyot'],['learn'
 function nav(){let n=document.querySelector('nav');if(!n){n=$('nav',{'aria-label':'Asosiy menyu'});document.body.append(n)}n.textContent='';
   n.append($('div',{class:'brand'},'侍 Samurai',$('small',{},'Har kuni bir zarba — qilich shunday charxlanadi.')),...TABS.map(([k,i,l])=>{const b=$('button',{on:()=>{tab=k;home();scrollTo(0,0)}},$('b',{lang:'ja','aria-hidden':'true'},i),l);if(tab===k)b.setAttribute('aria-current','page');return b}))}
 const rerender=()=>{const y=scrollY;home();scrollTo(0,y)};
-function home(){ses=null;keep();setFocus(false);nav();app.textContent='';topbar();({home:()=>{app.append(hello()||'');vHome();homeExtra()},discover:vDiscover,learn:vAcademy,practice:()=>{vPractice();app.append($('div',{class:'card'},$('h2',{},'休 Bir lahza tanaffus'),$('div',{class:'row'},$('button',{on:()=>{tab='relax';home();scrollTo(0,0)}},'Xonani tanlash'))))},profile:vProfile,relax:vRelax,samurai:vSam})[tab]()}
+function home(){ses=null;keep();setFocus(false);nav();app.textContent='';topbar();({home:()=>{app.append(hello()||'');vHome();homeExtra()},discover:vDiscover,learn:vAcademy,practice:()=>{vPractice();app.append($('div',{class:'card'},$('h2',{},'休 Bir lahza tanaffus'),$('div',{class:'row'},$('button',{on:()=>{tab='relax';home();scrollTo(0,0)}},'Xonani tanlash'))))},profile:vProfile,relax:vRelax,samurai:vSam,search:vSearch})[tab]()}
 const head=(t,sub,chip)=>$('div',{class:'head'},$('div',{},$('h1',{},t),$('div',{class:'mute'},sub)),chip?$('span',{class:'chip',lang:'ja'},chip):null);
 const stat=(v,l)=>$('div',{class:'stat'},$('b',{},String(v)),$('span',{},l));
 const meter=p=>{const i=$('i');i.style.width=Math.min(100,p)+'%';return $('span',{class:'bar'},i)};
@@ -392,7 +395,7 @@ function vSettings(){
     $('p',{class:'credit'},'Chiziqlar: KanjiVG, © Ulrich Apel (CC BY-SA 3.0). Rasmlar: Twemoji (CC BY 4.0). Ovoz: Open JTalk sintezatori.'));
 }
 /* sozlamalar oxiriga profil va fikrlar */
-const settings0=vSettings;vSettings=function(){settings0();const c=app.querySelector('.credit');feedbackCards();if(c)app.append(c)};
+const settings0=vSettings;vSettings=function(){settings0();const c=app.querySelector('.credit');installCard();feedbackCards();if(c)app.append(c)};
 /* avval xato/yangi, keyin eskilar; har safar 20 ta */
 function pick(u){const pr=x=>!P[x.id]?1:P[x.id][0]===0?0:P[x.id][1]<=Date.now()?2:3;
   return shuf(items(u,mode)).sort((a,b)=>pr(a)-pr(b)).slice(0,20)}
@@ -654,6 +657,7 @@ function topbar(){
   const pill=(label,content,on,extra={})=>$('button',{class:'tp','aria-label':label,on,...extra},...content);
   app.append($('div',{class:'top'},$('div',{class:'logo'},$('b',{lang:'ja'},'侍'),$('span',{},'Samurai')),
     pill('Vaqt',['⏱ ',$('span',{class:'swt'},mmss(swSec()))],()=>{drawer=!drawer;rerender()},{'aria-expanded':drawer}),
+    pill('Qidiruv',['🔍'],()=>{tab='search';home();scrollTo(0,0)}),
     pill('Dam olish',['♨'],()=>{tab='relax';home();scrollTo(0,0)}),
     pill(isDark()?"Yorug' rejim":"Qorong'i rejim",[isDark()?'☀️':'🌙'],()=>{G.theme=isDark()?'light':'dark';G.st=Date.now();applyTheme();saveG();rerender()})));
   if(drawer)app.append($('div',{class:'card drawer'},
@@ -691,6 +695,118 @@ function backdrop(s,dark){
   <svg class="land" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice"><path d="M190 240L372 66Q400 42 428 66L610 240Z" fill="${C.far}"/><path d="M330 106L372 66Q400 42 428 66L470 106L442 100L424 122L400 100L376 122L358 100Z" fill="#fff"/>
    <path d="M0 196Q130 130 290 200T560 206T800 170V300H0Z" fill="${C.mid}"/>${pagoda(540)}${torii(288)}<path d="M0 262Q200 210 420 262T800 240V300H0Z" fill="${C.near}"/>${crown(232,170,.95)}${crown(612,196,.7)}
    ${dark?'<rect width="800" height="300" fill="#0b1030" opacity=".5"/><g fill="#ffcf6e"><circle cx="540" cy="140" r="5"/><circle cx="540" cy="180" r="5"/><circle cx="540" cy="220" r="5"/></g>':''}</svg>`}
+/* ===== tinglash, yozib javob, imtihon, qidiruv, ilova ===== */
+const ROMA={};
+(()=>{const add=(r,k)=>r.split(' ').forEach((x,i)=>ROMA[x]=k.split(' ')[i]);
+add('a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo','あ い う え お か き く け こ さ し す せ そ た ち つ て と な に ぬ ね の は ひ ふ へ ほ ま み む め も や ゆ よ ら り る れ ろ わ を');
+add('ga gi gu ge go za ji zu ze zo da di du de do ba bi bu be bo pa pi pu pe po si ti tu hu zi','が ぎ ぐ げ ご ざ じ ず ぜ ぞ だ ぢ づ で ど ば び ぶ べ ぼ ぱ ぴ ぷ ぺ ぽ し ち つ ふ じ');
+for(const [r,k] of [['ky','き'],['gy','ぎ'],['ny','に'],['hy','ひ'],['by','び'],['py','ぴ'],['my','み'],['ry','り']]){ROMA[r+'a']=k+'ゃ';ROMA[r+'u']=k+'ゅ';ROMA[r+'o']=k+'ょ'}
+for(const [r,k] of [['sh','し'],['ch','ち'],['j','じ']]){ROMA[r+'a']=k+'ゃ';ROMA[r+'u']=k+'ゅ';ROMA[r+'o']=k+'ょ'}
+ROMA['-']='ー'})();
+/* lotin harflarini hiraganaga o'giradi; tugallanmagan bo'g'in o'zicha qoladi */
+function toKana(s,end){s=s.toLowerCase();let out='',i=0;
+  while(i<s.length){const c=s[i],n=s[i+1];
+    if((/[a-z]/.test(c)&&c===n&&!'aiueon'.includes(c))||(c==='t'&&n==='c')){out+='っ';i++;continue}
+    if(c==='n'){if(n==='n'){out+='ん';i+=/[aiueoy]/.test(s[i+2]||'')?1:2;continue}if(n==="'"){out+='ん';i+=2;continue}if(n&&!/[aiueoy]/.test(n)){out+='ん';i++;continue}if(!n&&end){out+='ん';i++;continue}}
+    let hit=0;for(const L of [3,2,1]){const k=s.slice(i,i+L);if(k.length===L&&ROMA[k]){out+=ROMA[k];i+=L;hit=1;break}}
+    if(!hit){out+=c;i++}}
+  return out}
+const hira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const norm=s=>hira(s).replace(/[\s。、！？.・]/g,'');
+
+/* --- umumiy mashq: tinglash, yozish, imtihon. Holati saqlanadi --- */
+const DK={l1:['聴','Tinglash ★',"So'zni eshitib, ma'nosini tanlang. Cheksiz takror.",99],l2:['聴','Tinglash ★★',"So'zni eshiting, lotin yoki kana bilan yozing. 3 marta.",3],l3:['聴','Tinglash ★★★',"Gapni eshitib, tarjimasini tanlang. 2 marta.",2],type:['打',"Yozib javob","Kanji so'zning o'qilishini yozing: yama → やま.",0],exam:['試','Imtihon',"30 tagacha savol, 10 daqiqa. Javoblar oxirida.",0]};
+let dUnit=0;
+const itemLabel=x=>x.w&&x.pre===undefined?x.w:x.c||x.pre+x.w+x.post;
+const speak=x=>play(x.id,x.id[0]==='s'?x.pre+x.r+x.post:x.r);
+function makeQs(kind,un){
+  const inU=x=>!un||x.u===un,W=ALL.w.filter(inU),S_=ALL.s.filter(inU);
+  const opt=(x,pool,f)=>samPick(pool,x,f);
+  const meaning=x=>({id:x.id,m:'mean',opts:opt(x,ALL.w,y=>y.m),ans:x.m});
+  if(kind==='l1')return shuf(W).slice(0,10).map(meaning);
+  if(kind==='l2'||kind==='type')return shuf(W).slice(0,10).map(x=>({id:x.id,m:'type',ans:x.r}));
+  if(kind==='l3')return shuf(S_.length>=4?S_:ALL.s.filter(x=>!un||x.u<=un)).slice(0,8).map(x=>({id:x.id,m:'sent',opts:opt(x,ALL.s,y=>y.m),ans:x.m}));
+  const ws=shuf(W),ks=shuf(ALL.k.filter(inU));
+  return shuf([...ws.slice(0,12).map(x=>({id:x.id,m:'read',opts:opt(x,ALL.w,y=>y.r),ans:x.r})),...ws.slice(12,21).map(meaning),...ks.slice(0,30-Math.min(ws.length,21)).map(x=>({id:x.id,m:'kanji',opts:opt(x,ALL.k.filter(y=>!un||y.u<=un),y=>y.m),ans:x.m}))]);
+}
+const startDrill=kind=>drill({kind,un:dUnit,qs:makeQs(kind,dUnit),i:0,log:[],plays:0,end:kind==='exam'?Date.now()+6e5:0});
+let dTick=0;
+function drill(st){
+  ses={};setFocus(true);app.textContent='';scrollTo(0,0);clearInterval(dTick);
+  const by=byId(),exam=st.kind==='exam';
+  if(st.i>=st.qs.length||(st.end&&Date.now()>st.end))return drillEnd(st);
+  V.drill=st;vput({run:{t:'drill'}});
+  const q=st.qs[st.i],x=by.get(q.id),limit=DK[st.kind][3],fb=$('div',{'aria-live':'polite'});
+  const clock=exam?$('b',{class:'clock'}):null;
+  if(exam){const tick=()=>{if(!clock.isConnected){clearInterval(dTick);return}const s=Math.max(0,Math.round((st.end-Date.now())/1000));clock.textContent=mmss(s);if(!s){clearInterval(dTick);drillEnd(st)}};setTimeout(tick);dTick=setInterval(tick,1000)}
+  const quit=()=>{clearInterval(dTick);vput({run:null});tab='practice';home()};
+  app.append($('div',{class:'row'},$('button',{on:quit},'Chiqish'),$('span',{class:'mute'},`${st.i+1} / ${st.qs.length}`),clock),meter(st.i/st.qs.length*100));
+  const card=$('div',{class:'q'});app.append(card);
+  if(st.kind[0]==='l'){const left=()=>limit>9?'':` (${Math.max(0,limit-st.plays)})`;
+    const b=$('button',{class:'pri listen',on:()=>{if(st.plays>=limit)return;st.plays++;vput({});speak(x);b.textContent='🔊 Eshitish'+left();b.disabled=st.plays>=limit}},'🔊 Eshitish'+left());b.disabled=st.plays>=limit;
+    card.append($('p',{class:'mute'},q.m==='type'?"Eshitganingizni yozing":"Ma'nosini tanlang"),b)}
+  else card.append($('p',{class:'mute'},q.m==='type'?"O'qilishini yozing":q.m==='read'?"Qanday o'qiladi?":"Ma'nosi qaysi?"),$('div',{class:'mid',lang:'ja'},q.m==='kanji'?x.c:x.w),q.m==='type'?$('p',{},x.m):null);
+  const done=(given,ok)=>{const next={...st,i:st.i+1,plays:0,log:[...st.log,[q.id,ok?1:0,given]]};
+    if(exam){drill(next);return}
+    V.drill=next;vput({});if(ok){addXP(5)}if(G.last!==dkey()){G.days=G.last===dkey(1)?G.days+1:1;G.last=dkey()}saveG();
+    const nb=$('button',{class:'pri',on:()=>drill(next)},'Keyingisi');
+    fb.append($('p',{},$('b',{},ok?"正 To'g'ri! +5 ball":"✕ Noto'g'ri")),$('p',{lang:'ja'},`${itemLabel(x)}（${x.r||''}）`),$('p',{},x.m),$('div',{class:'row'},nb,sayBtn(x),starBtn(x.id)));nb.scrollIntoView({block:'nearest'})};
+  if(q.m==='type'){
+    const inp=$('input',{type:'text',class:'kin',lang:'ja',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'Javob',placeholder:'masalan: yama'});
+    const go=()=>{if(inp.disabled)return;const v=toKana(inp.value,true);if(!v.trim())return;inp.value=v;inp.disabled=ok.disabled=true;done(v,norm(v)===norm(q.ans))};
+    const ok=$('button',{class:'pri',on:go},'Tekshirish');
+    inp.addEventListener('input',e=>{if(!e.isComposing&&inp.selectionStart===inp.value.length){const k=toKana(inp.value);if(k!==inp.value)inp.value=k}});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)go()});
+    app.append(inp,$('div',{class:'row'},ok),fb);inp.focus({preventScroll:true})}
+  else{const box=$('div',{class:'opts'},...q.opts.map(o=>$('button',{on:e=>{[...box.children].forEach((b,k)=>{b.disabled=true;if(!exam&&q.opts[k]===q.ans)b.classList.add('ok')});if(!exam&&o!==q.ans)e.currentTarget.classList.add('no');done(o,o===q.ans)}},o)));app.append(box,fb)}
+}
+function drillEnd(st){
+  clearInterval(dTick);delete V.drill;vput({run:null});ses={};setFocus(true);app.textContent='';scrollTo(0,0);
+  const by=byId(),good=st.log.filter(l=>l[1]).length,pct=Math.round(good/st.qs.length*100);
+  if(st.kind==='exam'){addXP(good*5);if(G.last!==dkey()){G.days=G.last===dkey(1)?G.days+1:1;G.last=dkey()}}
+  G.best=G.best||{};const k=st.kind+':'+st.un;G.best[k]=Math.max(G.best[k]||0,pct);saveG();petals(pct>=80?40:8);
+  const wrong=st.qs.map((q,i)=>({q,l:st.log[i]})).filter(r=>!r.l||!r.l[1]);
+  app.append($('div',{class:'card center'},$('h1',{},pct>=80?'合格! Zo\'r natija!':'もう一度! Yana bir bor!'),$('p',{},`${good} / ${st.qs.length} to'g'ri (${pct}%)`),
+    $('div',{class:'row mid-row'},$('button',{class:'pri',on:()=>{dUnit=st.un;startDrill(st.kind)}},'Qayta urinish'),$('button',{on:()=>{tab='practice';home()}},'Orqaga'))),
+    wrong.length?$('h2',{},'Xato yoki javobsiz'):'',$('div',{class:'list'},...wrong.map(({q,l})=>{const x=by.get(q.id);return $('div',{class:'it'},$('div',{class:'j',lang:'ja'},itemLabel(x)),$('div',{},$('div',{},x.m),$('div',{class:'mute'},`${x.r||''}${l?' · siz: '+l[2]:''}`),sayBtn(x)))})));
+}
+function drillCards(){
+  const sel=$('select',{'aria-label':"Bo'lim tanlash",on:e=>dUnit=+e.target.value},$('option',{value:'0'},'Barcha bo\'limlar'),...U.map(u=>$('option',{value:u.n},`${u.n}-bo'lim`)));sel.value=String(dUnit);
+  return $('div',{class:'card'},$('h2',{},'新 Yangi mashqlar'),$('div',{class:'row'},sel),
+    $('div',{class:'dgrid'},...Object.entries(DK).map(([k,[i,t,d]])=>$('button',{class:'dcard',on:()=>startDrill(k)},$('b',{lang:'ja'},i),$('strong',{},t),$('span',{},d)))))}
+
+/* --- qidiruv va sevimlilar --- */
+const starred=id=>(G.star||[]).includes(id);
+function starBtn(id){const b=$('button',{class:'star','aria-pressed':starred(id),'aria-label':'Sevimlilarga qo\'shish',on:()=>{G.star=starred(id)?G.star.filter(i=>i!==id):[id,...(G.star||[])];G.st=Date.now();saveG();b.setAttribute('aria-pressed',starred(id));b.textContent=starred(id)?'★':'☆'}},starred(id)?'★':'☆');return b}
+let query='';
+function vSearch(){
+  const inp=$('input',{type:'search',class:'kin',autocomplete:'off',placeholder:'Kanji, kana, romaji yoki o\'zbekcha','aria-label':'Qidiruv'}),list=$('div',{class:'list'});inp.value=query;
+  const all=[...ALL.k,...ALL.w,...ALL.s];
+  const plain=s=>s.toLowerCase().replace(/[‘’ʻʼ`]/g,"'");
+  const draw=()=>{query=inp.value;list.textContent='';const t=plain(query.trim());
+    let hit;if(!t)hit=all.filter(x=>starred(x.id));else{const kana=norm(toKana(t,true));
+      hit=all.filter(x=>itemLabel(x).includes(t)||plain(x.m).includes(t)||(/[ぁ-ゖ]/.test(kana)&&!/[a-z]/.test(kana)&&norm(x.r||'').includes(kana)));
+      hit.sort((a,b)=>(plain(b.m)===t)-(plain(a.m)===t))}
+    list.append($('p',{class:'mute'},t?`${hit.length} ta natija`:hit.length?'★ Sevimlilar':'☆ belgisini bossangiz, so\'z shu yerda saqlanadi.'));
+    for(const x of hit.slice(0,60))list.append($('div',{class:'it'},$('div',{class:'j',lang:'ja'},itemLabel(x)),$('div',{},$('div',{},x.m),$('div',{class:'mute'},`${x.r||''} · ${x.u}-bo'lim`),$('div',{class:'row'},sayBtn(x),starBtn(x.id),x.c?$('button',{on:()=>write([x],0,()=>{tab='search';home()})},'✍️ Yozish'):null))))};
+  inp.addEventListener('input',draw);
+  app.append(head('Qidiruv','220 kanji, so\'zlar va gaplar ichidan','探'),inp,list);draw();
+}
+
+/* --- telefonga o'rnatish va internetsiz ishlash (faqat o'z saytida) --- */
+let installEv=null;
+const OWN=!window.claude&&/^https?:$/.test(location.protocol);
+if(OWN){
+  for(const [rel,href] of [['manifest','manifest.webmanifest'],['icon','icon-192.png'],['apple-touch-icon','icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;if(!ses&&tab==='profile')rerender()});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+function installCard(){
+  if(!OWN||matchMedia('(display-mode: standalone)').matches)return;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  app.append($('div',{class:'card'},$('h2',{},"📲 Ilova sifatida o'rnatish"),$('p',{},'Bosh ekranda belgi paydo bo\'ladi va internetsiz ham ishlaydi.'),
+    installEv?$('button',{class:'pri',on:async()=>{installEv.prompt();await installEv.userChoice;installEv=null;rerender()}},"O'rnatish"):$('p',{class:'mute'},ios?'iPhone: Safari’da «Ulashish» tugmasi → «Bosh ekranga qo\'shish».':'Brauzer menyusida «Ilovani o\'rnatish» yoki «Bosh ekranga qo\'shish»ni bosing.')));
+}
 /* ===== kirish oynasi, fikr yuborish, qolgan joyni tiklash ===== */
 /* Telegramga avtomatik yuborish uchun Apps Script havolasini shu yerga qo'ying (telegram.gs) */
 const FEEDBACK_URL='';
@@ -782,6 +898,7 @@ async function restore(){
   tab=v.tab;psect=v.psect||psect;samU=v.samU||0;samS=v.samS||'t';sect=v.sect||sect;unit=v.unit||unit;open=v.open||0;home();
   const r=v.run;if(!r)return;
   if(r.t==='quiz'&&H.res?.q.length)resume();
+  else if(r.t==='drill'&&V0.drill)drill(V0.drill);
   else if(r.t==='sam'){const s=V.runs[r.id];if(s)samRun(s.qs,s.n,s.key,s.i,s.good)}
   else if(r.t==='write'){const list=r.ids.map(i=>byId().get(i)).filter(Boolean);if(list.length)write(list,Math.min(r.i,list.length-1),home)}
 }
@@ -1052,6 +1169,8 @@ const UZM=new Map();
 function applyLang(){const l=G.lang||'uz';document.documentElement.lang=l;
   for(const t of 'kws')for(const x of ALL[t]){if(!UZM.has(x.id))UZM.set(x.id,x.m);x.m=l==='uz'?UZM.get(x.id):EN[x.id]}}
 
+/* mashq bo'limiga yangi turlar */
+const practice0=vPractice;vPractice=function(){practice0();const c=drillCards(),h=app.querySelector('.head');h?h.after(c):app.append(c)};
 pull();
 /* boshqa qurilmadagi natijalarni qaytib kelganda olish */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&store)pull()});
