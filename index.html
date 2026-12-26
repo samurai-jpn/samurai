@@ -119,6 +119,34 @@ body.inroom #sky,body.inroom main{display:none}
 nav button{min-width:0;padding-left:2px;padding-right:2px;font-size:.7rem}
 @media(min-width:960px){nav button{font-size:.95rem;padding-left:14px}}
 @media(min-width:1200px){body:not(.focus) main{max-width:900px;margin-left:max(220px,calc(50% - 340px))}}
+.face{position:fixed;inset:0;z-index:20;overflow:auto;background:#1d0f2e;color:#fff}
+.fwrap{min-height:100%;display:flex;flex-direction:column;max-width:520px;margin:auto}
+.fart{position:relative;height:38vh;min-height:230px;max-height:380px;overflow:hidden;flex:none}.fart svg{width:100%;height:100%;display:block}
+.fart::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(transparent,#1d0f2e)}
+.fbrand{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:16px;display:flex;gap:8px;align-items:center;font-weight:900;letter-spacing:.18em;color:#fff;text-shadow:0 2px 8px #000a}.fbrand b{font:900 1.7rem var(--jp);color:#ffd27d}
+.fpetal{position:absolute;top:-16px;width:12px;height:8px;border-radius:80% 0 80% 0;background:#ffc4d4;animation:fpf linear infinite}
+@keyframes fpf{to{transform:translate(50px,420px) rotate(520deg)}}.tw{animation:ftw 2.4s ease-in-out infinite alternate}@keyframes ftw{to{opacity:.15}}
+.fcard{flex:1;padding:4px 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;text-align:center}
+.fbody{display:flex;flex-direction:column;gap:14px}.fbody h1,.fbody h2,.fbody p{margin:0;color:#fff}.fbody h1{font-size:1.75rem;line-height:1.25}.fbody h1 em{display:block;font-style:normal;color:#ffd27d}.fbody p{color:#d9cfe8}
+.fsteps{display:flex;gap:6px}.fsteps i{flex:1;height:5px;border-radius:5px;background:#ffffff26}.fsteps i.on{background:linear-gradient(90deg,#ffd27d,#ff6b57)}
+.face button{font:inherit;color:#fff;background:#ffffff14;border:1px solid #ffffff33;border-radius:14px;padding:13px;cursor:pointer;box-shadow:none}
+.face button.fcta{background:linear-gradient(90deg,#ff4d6d,#ff8a3d);border:0;font-weight:800;font-size:1.15rem;padding:17px;box-shadow:0 8px 28px #ff4d6d66;animation:fpulse 1.8s ease-in-out infinite}
+@keyframes fpulse{50%{box-shadow:0 8px 40px #ff4d6dcc}}
+.face button.flink{background:none;border:0;text-decoration:underline;color:#d9cfe8;font-size:.9rem;padding:8px}
+.fbadge{align-self:center;background:#ffd27d;color:#2b1640;font-weight:800;border-radius:99px;padding:6px 14px;font-size:.85rem}
+.fstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fstats div{background:#ffffff12;border-radius:14px;padding:10px 4px;display:flex;flex-direction:column}.fstats b{font-size:1.35rem;color:#ffd27d}.fstats span{font-size:.75rem}
+.fbig{font:900 6rem/1.15 var(--jp);align-self:center;width:8.5rem;background:#fff;color:#2b1640;border-radius:28px;box-shadow:0 0 0 6px #ffd27d55}.fbig.win{background:#ffd27d;animation:fpop .5s}@keyframes fpop{50%{transform:scale(1.15) rotate(-4deg)}}
+.fopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.face .fopts button.ok{background:#1f9d63}.face .fopts button.no{opacity:.4}
+.face label{display:flex;flex-direction:column;gap:6px;text-align:left}.face input{font:inherit;font-size:16px;padding:14px;border-radius:14px;border:2px solid #ffffff33;background:#fff;color:#1d0f2e;width:100%;box-sizing:border-box}.face input:focus{border-color:#ffd27d;outline:none}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}.face .fchips button[aria-pressed=true]{background:#ffd27d;color:#2b1640;font-weight:800}
+.fgoals{display:flex;flex-direction:column;gap:10px}.face .fgoals button{display:flex;gap:10px;align-items:center;text-align:left}.fgoals b{flex:1}.fgoals small{background:#ffd27d;color:#2b1640;border-radius:99px;padding:2px 8px;font-weight:800}
+.fpass{display:flex;gap:16px;align-items:center;text-align:left;padding:20px;border-radius:20px;background:linear-gradient(135deg,#ffe6a8,#ffb46b);color:#2b1640;box-shadow:0 10px 30px #ffb46b55;transform:rotate(-1.5deg)}.fpass>b{font:900 4rem var(--jp);color:#b3213c}.fpass div{display:flex;flex-direction:column}.fpass strong{font-size:1.4rem}
+.ferr:empty{display:none}.fbody .ferr{color:#ffd27d;font-weight:700}
+.face :focus-visible{outline:3px solid #ffd27d;outline-offset:2px}
+@media(min-width:900px){.fwrap{flex-direction:row;max-width:none}.fart{height:auto;max-height:none;flex:1.2}.fart::after{display:none}.fcard{flex:1;justify-content:center;max-width:460px;margin:0 auto;padding:32px}}
+@media(prefers-reduced-motion:reduce){.fpetal,.tw,.face button.fcta{animation:none}.fpetal{display:none}}
+textarea{font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%;box-sizing:border-box;margin:8px 0;resize:vertical}
+body.hasface{overflow:hidden}.hello{display:flex;gap:10px;align-items:baseline;font-size:1.15rem;font-weight:700;margin:4px 0}.tg{display:inline-block;padding:12px 16px;border-radius:12px;background:#2486c9;color:#fff;text-decoration:none;font-weight:700}
 .top{display:flex;gap:8px;align-items:center;margin-bottom:12px}.logo{margin-right:auto;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--card) 90%,transparent);border-radius:99px;padding:5px 14px 5px 8px;min-width:0}
 .logo b{font:900 1rem var(--jp);background:var(--ac);color:var(--acfg);border-radius:99px;padding:3px 8px;white-space:nowrap}.logo span{font-weight:800;font-size:.92rem}
 .tp{flex:none;border-radius:99px;padding:6px 11px;min-height:40px;font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums}
@@ -195,6 +223,7 @@ function matches(user,path){const len=path.getTotalLength(),ref=[];for(let k=0;k
   return mean<11&&d(u[0],ref[0])<20&&d(u[23],ref[23])<20&&ul>len*.55&&ul<len*1.8+10}
 let guide=true;
 async function write(list,i,back){
+  const qz=V.run?.t==='quiz';if(!qz)vput({run:{t:'write',ids:list.map(x=>x.id),i}});
   ses={};setFocus(true);await strokesReady;const x=list[i],ds=STROKES[x.c];app.textContent='';scrollTo(0,0);
   const top=$('div',{class:'row'},$('button',{on:back},'Orqaga'),$('span',{class:'mute'},`${i+1} / ${list.length}`));
   if(!ds){app.append(top,$('p',{},"Chiziqlar yuklanmadi. Internetni tekshirib, sahifani yangilang."));return}
@@ -262,7 +291,7 @@ async function flush(){if(!store||busy)return;
 async function pull(){try{
   const db=await window.claude?.use('db'),user=await window.claude?.use('user');const id=user&&await user.id();if(!db||!id)return;
   const col=db.collection('data/users/'+id),snap=await col.get();
-  for(const d of snap.docs){if(d.id==='hist'){mergeH(d.data());continue}if(d.id==='game'){const g=d.data().g||{};G.xp=Math.max(G.xp,g.xp||0);for(const k in g.daily||{})G.daily[k]=Math.max(G.daily[k]||0,g.daily[k]);if((g.st||0)>G.st)for(const k of ['season','fx','goal','st','lang','fav','seen','theme'])G[k]=g[k];if((g.last||'')>G.last){G.last=g.last;G.days=g.days}samMerge(g.sam);for(const k in g.time||{}){G.time=G.time||{};G.time[k]=Math.max(G.time[k]||0,g.time[k])}continue}const p=d.data().p||{};for(const k in p)if(!P[k]||(P[k][2]||0)<p[k][2])P[k]=[...p[k]]}
+  for(const d of snap.docs){if(d.id==='hist'){mergeH(d.data());continue}if(d.id==='game'){const g=d.data().g||{};G.xp=Math.max(G.xp,g.xp||0);for(const k in g.daily||{})G.daily[k]=Math.max(G.daily[k]||0,g.daily[k]);if((g.st||0)>G.st)for(const k of ['season','fx','goal','st','lang','fav','seen','theme'])G[k]=g[k];if((g.last||'')>G.last){G.last=g.last;G.days=g.days}samMerge(g.sam);if(g.profile&&(!G.profile||g.profile.at>G.profile.at)){G.profile=g.profile;if(g.profile.v){document.querySelector('.face')?.remove();document.body.classList.remove('hasface')}}for(const k in g.time||{}){G.time=G.time||{};G.time[k]=Math.max(G.time[k]||0,g.time[k])}continue}const p=d.data().p||{};for(const k in p)if(!P[k]||(P[k][2]||0)<p[k][2])P[k]=[...p[k]]}
   store=col;sync="Natijalar hisobingizda saqlanadi, telefon va kompyuterda bir xil.";
   try{localStorage.setItem('kj',JSON.stringify(P))}catch(e){}
   gdirty=G.xp>0;hdirty=H.rt>0;dirty.add(21);dirty.add(22);U.forEach(u=>{if(items(u,'mix').some(x=>P[x.id]))dirty.add(u.n)});applyLang();flush();if(!ses)home();
@@ -293,7 +322,7 @@ const TABS=[['home','家','Bosh sahifa'],['discover','旅','Kashfiyot'],['learn'
 function nav(){let n=document.querySelector('nav');if(!n){n=$('nav',{'aria-label':'Asosiy menyu'});document.body.append(n)}n.textContent='';
   n.append($('div',{class:'brand'},'侍 Samurai',$('small',{},'Har kuni bir zarba — qilich shunday charxlanadi.')),...TABS.map(([k,i,l])=>{const b=$('button',{on:()=>{tab=k;home();scrollTo(0,0)}},$('b',{lang:'ja','aria-hidden':'true'},i),l);if(tab===k)b.setAttribute('aria-current','page');return b}))}
 const rerender=()=>{const y=scrollY;home();scrollTo(0,y)};
-function home(){ses=null;setFocus(false);nav();app.textContent='';topbar();({home:()=>{vHome();homeExtra()},discover:vDiscover,learn:vAcademy,practice:()=>{vPractice();app.append($('div',{class:'card'},$('h2',{},'休 Bir lahza tanaffus'),$('div',{class:'row'},$('button',{on:()=>{tab='relax';home();scrollTo(0,0)}},'Xonani tanlash'))))},profile:vProfile,relax:vRelax,samurai:vSam})[tab]()}
+function home(){ses=null;keep();setFocus(false);nav();app.textContent='';topbar();({home:()=>{app.append(hello()||'');vHome();homeExtra()},discover:vDiscover,learn:vAcademy,practice:()=>{vPractice();app.append($('div',{class:'card'},$('h2',{},'休 Bir lahza tanaffus'),$('div',{class:'row'},$('button',{on:()=>{tab='relax';home();scrollTo(0,0)}},'Xonani tanlash'))))},profile:vProfile,relax:vRelax,samurai:vSam})[tab]()}
 const head=(t,sub,chip)=>$('div',{class:'head'},$('div',{},$('h1',{},t),$('div',{class:'mute'},sub)),chip?$('span',{class:'chip',lang:'ja'},chip):null);
 const stat=(v,l)=>$('div',{class:'stat'},$('b',{},String(v)),$('span',{},l));
 const meter=p=>{const i=$('i');i.style.width=Math.min(100,p)+'%';return $('span',{class:'bar'},i)};
@@ -362,6 +391,8 @@ function vSettings(){
     group('Kunlik maqsad','goal',[[30,'30 ball'],[50,'50 ball'],[100,'100 ball'],[200,'200 ball']]),
     $('p',{class:'credit'},'Chiziqlar: KanjiVG, © Ulrich Apel (CC BY-SA 3.0). Rasmlar: Twemoji (CC BY 4.0). Ovoz: Open JTalk sintezatori.'));
 }
+/* sozlamalar oxiriga profil va fikrlar */
+const settings0=vSettings;vSettings=function(){settings0();const c=app.querySelector('.credit');feedbackCards();if(c)app.append(c)};
 /* avval xato/yangi, keyin eskilar; har safar 20 ta */
 function pick(u){const pr=x=>!P[x.id]?1:P[x.id][0]===0?0:P[x.id][1]<=Date.now()?2:3;
   return shuf(items(u,mode)).sort((a,b)=>pr(a)-pr(b)).slice(0,20)}
@@ -380,6 +411,8 @@ function options(x,f,poolAll){ /* 1 to'g'ri + 3 xato, takrorsiz; avval shu bo'li
 function next(){
   const x=ses.q.shift();if(!x)return result();
   setFocus(true);app.textContent='';
+  /* javob berilmagan savol ham saqlanadi: sahifa yopilsa shu yerdan davom etadi */
+  H.res={id:ses.id,unit:ses.unit,q:[x,...ses.q].map(y=>y.id),total:ses.total,first:ses.first,gain:ses.gain,seen:[...ses.seen],wrong:[...ses.wrong.keys()]};H.rt=Date.now();saveH();vput({run:{t:'quiz'}});
   const t=x.id[0],v=Math.random()<.5;let ask,body,f,glyph=false,pool,note;
   if(t==='k'&&v){ask="Bu kanjining ma'nosi qaysi?";body=$('div',{class:'big',lang:'ja'},x.c);f=y=>y.m}
   else if(t==='k'){ask="Qaysi kanji shu ma'noni beradi?";body=$('div',{},pic(x.c),$('div',{class:'mid'},x.m));f=y=>y.c;glyph=true}
@@ -414,7 +447,7 @@ function answer(x,ok,btn,box,right,fb){
   const nb=$('button',{class:'pri',on:next},'Keyingisi');
   const say=sayBtn(x),wr=t==='k'?$('button',{on:()=>{const rest=ses;write([x],0,()=>{ses=rest;next()})}},'✍️ Yozib ko\'rish'):null;
   fb.append($('p',{},$('b',{},ok?`To'g'ri! +${pts} ball`:"Noto'g'ri. Bu savol yana qaytadi.")),$('p',{lang:'ja'},info),t==='k'?(G.lang||'uz')==='uz'?$('div',{class:'hint'},pic(x.c),' ',$('b',{},'Eslab qoling: '),HINT[x.c]):$('div',{},pic(x.c)):null,$('div',{class:'row'},nb,say,wr));nb.focus({preventScroll:true});nb.scrollIntoView({block:'nearest'})}
-function result(){setFocus(true);
+function result(){vput({run:null});setFocus(true);
   app.textContent='';const w=[...ses.wrong.values()];
   petals(ses.first/ses.total>=.8?50:12);
   app.append($('h1',{},ses.first/ses.total>=.8?'よくできました! Ajoyib!':'お疲れさま! Yaxshi mehnat!'),$('p',{},`${ses.first} / ${ses.total} birinchi urinishda to'g'ri. +${ses.gain} ball.`),rank()>ses.up?$('div',{class:'hint'},`Yangi daraja: ${RANKS[rank()][1]} ${RANKS[rank()][2]}!`):null,
@@ -658,6 +691,100 @@ function backdrop(s,dark){
   <svg class="land" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice"><path d="M190 240L372 66Q400 42 428 66L610 240Z" fill="${C.far}"/><path d="M330 106L372 66Q400 42 428 66L470 106L442 100L424 122L400 100L376 122L358 100Z" fill="#fff"/>
    <path d="M0 196Q130 130 290 200T560 206T800 170V300H0Z" fill="${C.mid}"/>${pagoda(540)}${torii(288)}<path d="M0 262Q200 210 420 262T800 240V300H0Z" fill="${C.near}"/>${crown(232,170,.95)}${crown(612,196,.7)}
    ${dark?'<rect width="800" height="300" fill="#0b1030" opacity=".5"/><g fill="#ffcf6e"><circle cx="540" cy="140" r="5"/><circle cx="540" cy="180" r="5"/><circle cx="540" cy="220" r="5"/></g>':''}</svg>`}
+/* ===== kirish oynasi, fikr yuborish, qolgan joyni tiklash ===== */
+/* Telegramga avtomatik yuborish uchun Apps Script havolasini shu yerga qo'ying (telegram.gs) */
+const FEEDBACK_URL='';
+const BOT='Samurai_Feedback_bot';
+const LEVELS=[['new','Endi boshlayapman'],['some','Biroz bilaman'],['n5','N5 va undan yuqori']];
+const ART=(()=>{const petal=(x,y,r,o)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.6}" fill="#ffc4d4" opacity="${o}" transform="rotate(${x%70} ${x} ${y})"/>`;
+return `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1140"/><stop offset=".55" stop-color="#8c2457"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient>
+<radialGradient id="fsun"><stop offset=".55" stop-color="#ffdf8e"/><stop offset=".72" stop-color="#ff6b57"/><stop offset="1" stop-color="#ff6b57" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="320" fill="url(#fsky)"/>
+<g fill="#fff">${[[30,30],[80,60],[140,24],[320,40],[360,90],[260,22],[50,110],[375,30]].map(([x,y])=>`<circle class="tw" cx="${x}" cy="${y}" r="1.6"/>`).join('')}</g>
+<circle cx="200" cy="170" r="125" fill="url(#fsun)"/>
+<path d="M0 270L95 165l22 14 18-12 22 18 75 85z" fill="#4a2a63"/><path d="M95 165l22 14 18-12 22 18-14-3-12 9-13-10-18 8z" fill="#ffe9ef"/>
+<g fill="#c2283f"><rect x="296" y="196" width="9" height="90"/><rect x="356" y="196" width="9" height="90"/><path d="M276 182q54 12 108 0v13q-54 10-108 0z"/><rect x="290" y="212" width="81" height="8"/></g>
+<path d="M0 270q90-30 190-12t210 2v60H0z" fill="#1d0f2e"/>
+<g fill="#120a1f"><path d="M182 262l10-48-12-30q4-16 22-18 20 0 24 20l-9 30 17 46h-15l-17-36-7 36z"/><circle cx="203" cy="152" r="13"/><path d="M186 148q17-24 35 0l8 6h-50zM197 134l-12-13 17 8zM209 134l13-13-18 8z"/></g>
+<path d="M218 190L282 112" stroke="#f4f1ff" stroke-width="3.5" stroke-linecap="round"/><path d="M212 197l12-14" stroke="#ffd27d" stroke-width="6" stroke-linecap="round"/><path d="M188 186l30 8" stroke="#120a1f" stroke-width="9" stroke-linecap="round"/>
+<path d="M0 40q50 6 90 44M38 47q4 20-6 34" stroke="#120a1f" stroke-width="5" fill="none"/>
+${[[20,38,7,1],[48,50,8,1],[70,64,7,1],[92,88,8,1],[33,80,7,1],[56,42,6,.9],[110,120,6,.8],[330,130,6,.8],[255,75,5,.7],[140,100,5,.7]].map(p=>petal(...p)).join('')}
+</svg>`})();
+function face(edit){
+  if(document.querySelector('.face'))return;
+  const p=G.profile||{},first=!edit&&!G.faceXP;let level=p.level||'new',goal=G.goal||50,nameV=p.name||'',userV=p.user||'';
+  const body=$('div',{class:'fbody'}),bar=$('div',{class:'fsteps','aria-hidden':'true'},$('i'),$('i'),$('i'),$('i'));
+  const art=$('div',{class:'fart'});art.innerHTML=ART;art.append($('div',{class:'fbrand'},$('b',{lang:'ja'},'侍'),'SAMURAI'));
+  for(let k=0;k<14;k++){const f=$('span',{class:'fpetal','aria-hidden':'true'});f.style.left=(k*37)%100+'%';f.style.animationDelay=-(k*1.3)+'s';f.style.animationDuration=7+k%5+'s';art.append(f)}
+  const box=$('div',{class:'face',role:'dialog','aria-modal':'true','aria-label':"Ro'yxatdan o'tish"},$('div',{class:'fwrap'},art,$('div',{class:'fcard'},bar,body)));
+  const close=()=>{box.remove();document.body.classList.remove('hasface')};
+  const step=(n,...kids)=>{[...bar.children].forEach((b,k)=>b.classList.toggle('on',k<=n));body.textContent='';body.append(...kids.filter(Boolean));box.scrollTop=0};
+  const cta=(t,fn)=>$('button',{class:'fcta',on:fn},t);
+  const hook=()=>step(0,
+    $('div',{class:'fbadge'},'⚡ Bepul · parolsiz · 1 daqiqa'),
+    $('h1',{},'Yapon yozuvi qo\'rqinchlimi? ',$('em',{},'Birinchi kanjini 5 soniyada taniysiz.')),
+    $('p',{},'O\'yin kabi mashqlar bilan kanji ustasiga aylaning.'),
+    cta('⚔️ Sinab ko\'raman',quiz),
+    $('div',{class:'fstats'},...[['220','kanji'],['20','bo\'lim'],['208','kana belgi'],['3','til']].map(([n,l])=>$('div',{},$('b',{},n),$('span',{},l)))),
+    $('button',{class:'flink',on:form},'Sinovsiz ro\'yxatdan o\'tish'));
+  const quiz=()=>{const msg=$('p',{class:'fmsg','aria-live':'polite'},'Rasmga o\'xshaydi. Sizningcha, bu nima?'),big=$('div',{class:'fbig',lang:'ja'},'山');let done=false;
+    const opts=$('div',{class:'fopts'},...[['🌊 Daryo',0],['⛰️ Tog\'',1],['🔥 Olov',0],['🌳 Daraxt',0]].map(([t,ok])=>$('button',{on:e=>{if(done)return;
+      if(!ok){e.currentTarget.classList.add('no');msg.textContent='Yaqin! Uchta cho\'qqiga yana qarang 👀';return}
+      done=true;e.currentTarget.classList.add('ok');big.classList.add('win');msg.textContent=(first?'+10 ball! ':'')+'Birinchi kanjingiz: 山 (やま) — tog\'.';
+      if(first){G.faceXP=1;addXP(10);saveG()}
+      body.append(cta('Ballimni saqlash →',form))}},t)));
+    step(1,$('h2',{},'Bu kanji nimani bildiradi?'),big,msg,opts)};
+  const form=()=>{const name=$('input',{type:'text',maxlength:'30',autocomplete:'given-name',placeholder:'Masalan: Aziz','aria-label':'Ismingiz'}),
+      user=$('input',{type:'text',maxlength:'30',autocomplete:'username',placeholder:'@username (ixtiyoriy)','aria-label':'Username'}),err=$('p',{class:'ferr','aria-live':'polite'});
+    name.value=nameV;user.value=userV;
+    const lv=$('div',{class:'fchips'},...LEVELS.map(([v,l])=>$('button',{type:'button','aria-pressed':level===v,on:e=>{level=v;[...lv.children].forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget))}},l)));
+    const go=()=>{nameV=name.value.trim();userV=user.value.trim();if(!nameV){err.textContent='Samurayga ism kerak. Ismingizni yozing.';name.focus();return}edit?save():pledge()};
+    name.addEventListener('keydown',e=>{if(e.key==='Enter')go()});user.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+    step(2,$('h2',{},edit?'Profilni tahrirlash':G.faceXP?'Zo\'r boshladingiz! Kimga yozib qo\'yamiz?':'Kimga yozib qo\'yamiz?'),
+      $('label',{},'Ismingiz',name),$('label',{},'Username',user),$('div',{},'Yapon tilini qanchalik bilasiz?',lv),err,cta(edit?'Saqlash':'Davom etish →',go),
+      edit?$('button',{class:'flink',on:close},'Bekor qilish'):null)};
+  const pledge=()=>step(2,$('h2',{},`${nameV}-san, kuniga qancha mashq qilasiz?`),$('p',{},'Kichik maqsad ham yetadi, muhimi har kuni.'),
+    $('div',{class:'fgoals'},...[[30,'🌱 Yengil','30 ball'],[50,'🔥 Odatiy','50 ball'],[100,'⚔️ Jiddiy','100 ball']].map(([v,t,d])=>$('button',{on:()=>{goal=v;card()}},$('b',{},t),$('span',{},d),v===50?$('small',{},'Tavsiya'):null))));
+  const card=()=>step(3,$('h2',{},'Samuray kartangiz tayyor 🎉'),
+    $('div',{class:'fpass'},$('b',{lang:'ja'},'侍'),$('div',{},$('strong',{},nameV),$('span',{},userV||LEVELS.find(l=>l[0]===level)[1]),$('span',{},'Unvon: 見習い · Shogird'),$('span',{},`Kunlik maqsad: ${goal} ball`))),
+    $('p',{},'Keyingi unvon 学生 — 200 ballda.'),meter((G.xp||0)/2),cta('始 Yo\'lni boshlash',save));
+  const save=()=>{G.profile={name:nameV,user:userV,level,at:Date.now(),v:2};if(!edit){G.goal=goal;G.st=Date.now()}saveG();close();if(!ses)rerender();if(!edit)petals(40)};
+  document.body.classList.add('hasface');document.body.append(box);edit?form():hook();
+}
+const hello=()=>G.profile?$('div',{class:'hello'},$('b',{lang:'ja'},'こんにちは'),$('span',{},`Salom, ${G.profile.name}!`)):null;
+
+let fbDraft='',fbKind='Taklif';
+function feedbackCards(){
+  const area=$('textarea',{rows:'4',maxlength:'1000',placeholder:'Nimani yaxshilash kerak? Nima yoqdi yoki ishlamadi?','aria-label':'Fikringiz'}),out=$('div',{'aria-live':'polite'});
+  area.value=fbDraft;area.addEventListener('input',()=>fbDraft=area.value);
+  const kinds=$('div',{class:'row'},...['Taklif','Fikr','Xatolik'].map(k=>$('button',{class:'seg','aria-pressed':fbKind===k,on:e=>{fbKind=k;[...kinds.children].forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget))}},k)));
+  const send=async()=>{const t=area.value.trim();out.textContent='';if(!t){out.append($('p',{},'Avval fikringizni yozing.'));return}
+    const p=G.profile||{},msg=`Samurai · ${fbKind}\nIsm: ${p.name||'-'} ${p.user||''}\nDaraja: ${(LEVELS.find(l=>l[0]===p.level)||[0,'-'])[1]}\n\n${t}`;
+    if(FEEDBACK_URL&&!window.claude){
+      try{await fetch(FEEDBACK_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({text:msg})});fbDraft=area.value='';out.append($('p',{},'ありがとう! Fikringiz jo\'natildi.'));return}
+      catch(e){out.append($('p',{},'Internet orqali yuborib bo\'lmadi.'))}}
+    let copied=true;try{await navigator.clipboard.writeText(msg)}catch(e){copied=false}
+    if(!copied){const c=$('textarea',{rows:'6',readonly:'','aria-label':'Yuboriladigan matn'});c.value=msg;out.append(c)}
+    out.append($('p',{},copied?'Matn nusxalandi. Botni oching, «Start» bosing, matnni qo\'yib yuboring.':'Quyidagi matnni nusxalab, botga yuboring.'),
+      $('a',{class:'tg',href:`https://t.me/${BOT}?text=${encodeURIComponent(msg)}`,target:'_blank',rel:'noopener'},'✈️ Telegram botni ochish'))};
+  app.append($('div',{class:'card'},$('h2',{},'Profil'),$('p',{},G.profile?`${G.profile.name} ${G.profile.user}`:'Ism kiritilmagan'),$('button',{on:()=>face(true)},'Ismni o\'zgartirish')),
+    $('div',{class:'card'},$('h2',{},'💬 Taklif va fikrlar'),kinds,area,$('button',{class:'pri',on:send},'Yuborish'),out));
+}
+
+/* qayerda qolganini eslab qolish */
+let V={runs:{}};try{V=Object.assign(V,JSON.parse(localStorage.getItem('kjv')||'{}'))}catch(e){}
+const V0=JSON.parse(JSON.stringify(V));
+function vput(o){Object.assign(V,o);try{localStorage.setItem('kjv',JSON.stringify(V))}catch(e){}}
+const keep=()=>vput({psect,tab,samU,samS,sect,unit,open,run:null});
+async function restore(){
+  const v=V0;if(!v.tab)return;
+  tab=v.tab;psect=v.psect||psect;samU=v.samU||0;samS=v.samS||'t';sect=v.sect||sect;unit=v.unit||unit;open=v.open||0;home();
+  const r=v.run;if(!r)return;
+  if(r.t==='quiz'&&H.res?.q.length)resume();
+  else if(r.t==='sam'){const s=V.runs[r.id];if(s)samRun(s.qs,s.n,s.key,s.i,s.good)}
+  else if(r.t==='write'){const list=r.ids.map(i=>byId().get(i)).filter(Boolean);if(list.length)write(list,Math.min(r.i,list.length-1),home)}
+}
 /* ===== SAMURAI: unitma-unit matn va mashqlar ===== */
 const SAMT={};{let u;for(const l of "#1 やまと かわ\nT わたしは[山田|やまだ]です。|Men Yamadaman.\nT うちのちかくに[山|やま]と[川|かわ]があります。|Uyim yaqinida tog' va daryo bor.\nT [川|かわ]の[水|みず]はきれいです。|Daryoning suvi toza.\nT [山|やま]におおきな[木|き]はありませんが、おがわがあります。|Tog'da katta daraxt yo'q, lekin jilg'a bor.\nT [日|ひ]がでると、[田|た]んぼがひかります。|Quyosh chiqqanda sholipoya yaltiraydi.\nQ Yamadaning uyi yaqinida nima bor?|Tog' va daryo|Dengiz va ko'l|Maktab va bekat|Do'kon va bank\nQ Daryoning suvi qanday?|Toza|Iliq|Loyqa|Sho'r\nQ Quyosh chiqqanda nima yaltiraydi?|Sholipoya|Daraxt|Uyning tomi|Tog' cho'qqisi\n#2 ねだん\nT これはほんやのはなしです。[九月|くがつ][一日|ついたち]、やすうりがあります。|Bu kitob do'koni haqida. 1-sentabrda arzon savdo bo'ladi.\nT ちいさいほんは[三百円|さんびゃくえん]です。|Kichik kitob 300 iyena.\nT おおきいほんは[千五百円|せんごひゃくえん]です。|Katta kitob 1500 iyena.\nT ペンは[一|ひと]つ[百円|ひゃくえん]、[六|むっ]つで[五百円|ごひゃくえん]です。|Ruchka donasi 100 iyena, oltitasi 500 iyena.\nT やすうりは[十日|とおか]までです。|Arzon savdo 10-sanagacha.\nQ Kichik kitob qancha turadi?|300 iyena|500 iyena|1500 iyena|100 iyena\nQ Oltita ruchka qancha?|500 iyena|600 iyena|100 iyena|300 iyena\nQ Savdo qachongacha davom etadi?|10-sanagacha|1-sanagacha|6-sanagacha|20-sanagacha\n#3 じこしょうかい\nT はじめまして。わたしは[田中|たなか]です。[日本人|にほんじん]です。|Tanishganimdan xursandman. Men Tanakaman. Yaponman.\nT だいがくの[学生|がくせい]です。[先生|せんせい]は[山川|やまかわ]さんです。|Universitet talabasiman. O'qituvchim Yamakava.\nT ともだちのリンさんは[中国人|ちゅうごくじん]で、[会社員|かいしゃいん]です。|Do'stim Lin xitoylik, firma xodimi.\nT わたしのちちは[医者|いしゃ]です。|Otam shifokor.\nQ Tanaka kim?|Talaba|Shifokor|O'qituvchi|Firma xodimi\nQ Lin qaysi mamlakatdan?|Xitoy|Yaponiya|Koreya|Vetnam\nQ Tanakaning otasi kim?|Shifokor|Bank xodimi|O'qituvchi|Talaba\n#4 わたしの一日\nT [毎朝|まいあさ][六時|ろくじ]におきます。|Har tong soat oltida turaman.\nT [午前|ごぜん][九時|くじ]から[午後|ごご][五時|ごじ]まで[会社|かいしゃ]ではたらきます。|Ertalab to'qqizdan kechki beshgacha firmada ishlayman.\nT [昼休み|ひるやすみ]は[十二時|じゅうにじ][半|はん]からです。|Tushlik tanaffusi o'n ikki yarimdan.\nT [毎晩|まいばん][何|なに]をしますか。[本|ほん]をよみます。|Har oqshom nima qilasiz? Kitob o'qiyman.\nQ Soat nechada turadi?|6 da|9 da|5 da|7 da\nQ Tushlik qachon boshlanadi?|12:30 da|12:00 da|13:00 da|11:30 da\nQ Har oqshom nima qiladi?|Kitob o'qiydi|Ishlaydi|Televizor ko'radi|Sayr qiladi\n#5 とうきょうへ\nT [今週|こんしゅう]の[土|ど]ようび、[電車|でんしゃ]でとうきょうへ[行き|いき]ます。|Shu shanba poyezdda Tokioga boraman.\nT [駅|えき]まで[自転車|じてんしゃ]で[行き|いき]ます。|Bekatgacha velosipedda boraman.\nT [去年|きょねん]は[自動車|じどうしゃ]で[行き|いき]ました。|O'tgan yili mashinada borgan edim.\nT [学校|がっこう]のともだちも[来|き]ます。[来週|らいしゅう]、[学校|がっこう]ではなします。|Maktabdagi do'stim ham keladi. Kelasi hafta maktabda gapirib beraman.\nQ Tokioga nimada boradi?|Poyezdda|Mashinada|Velosipedda|Avtobusda\nQ Bekatgacha qanday boradi?|Velosipedda|Piyoda|Mashinada|Metroda\nQ O'tgan yili nimada borgan?|Mashinada|Poyezdda|Samolyotda|Velosipedda\n#6 かいもの\nT デパートで[白い|しろい]シャツと[青い|あおい]かばんをかいました。|Univermagda oq ko'ylak va ko'k sumka sotib oldim.\nT シャツは[安かった|やすかった]ですが、かばんは[高かった|たかかった]です。|Ko'ylak arzon edi, sumka esa qimmat.\nT [新しい|あたらしい]くつは[黒|くろ]です。|Yangi tuflim qora.\nT [古い|ふるい]くつは[赤|あか]でした。ちょっと[小さい|ちいさい]でした。|Eski tuflim qizil edi. Biroz kichik edi.\nQ Ko'ylak qanday rangda?|Oq|Ko'k|Qora|Qizil\nQ Qaysi narsa qimmat edi?|Sumka|Ko'ylak|Tufli|Shlyapa\nQ Eski tufli qanday edi?|Qizil va kichik|Qora va katta|Oq va yangi|Ko'k va qimmat\n#7 わたしのかぞく\nT [父|ちち]は[肉|にく]が[好き|すき]です。[母|はは]は[魚|さかな]が[好き|すき]です。|Otam go'shtni, onam baliqni yaxshi ko'radi.\nT [母|はは]はりょうりが[上手|じょうず]です。|Onam ovqat pishirishga usta.\nT [子ども|こども]のとき、わたしは[魚|さかな]が[下手|へた]な[食べ|たべ]かたでした。|Bolaligimda baliqni yeyishni eplay olmasdim.\nT [今|いま]は[何|なん]でも[食べます|たべます]。[飲み物|のみもの]はおちゃがいいです。|Hozir hamma narsani yeyman. Ichimlikdan choy ma'qul.\nQ Otasi nimani yaxshi ko'radi?|Go'sht|Baliq|Sabzavot|Meva\nQ Ovqat pishirishga kim usta?|Onasi|Otasi|O'zi|Opasi\nQ Qaysi ichimlikni ma'qul ko'radi?|Choy|Qahva|Sut|Suv\n#8 どこですか\nT [駅|えき]の[近く|ちかく]にこうえんがあります。|Bekat yaqinida bog' bor.\nT こうえんは[本|ほん]やと[学校|がっこう]の[間|あいだ]です。|Bog' kitob do'koni bilan maktab orasida.\nT [右|みぎ]に[男|おとこ]の[人|ひと]がいます。[左|ひだり]に[女|おんな]の[子|こ]がいます。|O'ngda erkak kishi bor. Chapda qizcha bor.\nT [女|おんな]の[子|こ]は[犬|いぬ]とあそんでいます。[外|そと]はいいてんきです。|Qizcha it bilan o'ynayapti. Tashqarida havo yaxshi.\nQ Bog' qayerda?|Kitob do'koni bilan maktab orasida|Bekat ichida|Maktab orqasida|Bank yonida\nQ Chapda kim bor?|Qizcha|Erkak kishi|O'qituvchi|Shifokor\nQ Qizcha nima bilan o'ynayapti?|It bilan|Mushuk bilan|To'p bilan|Do'sti bilan\n#9 日よう日\nT [日|にち]ようびは[八時|はちじ]に[起きます|おきます]。|Yakshanba soat sakkizda turaman.\nT [午前|ごぜん]、[本|ほん]を[読んで|よんで]、てがみを[書きます|かきます]。|Tushdan oldin kitob o'qib, xat yozaman.\nT [午後|ごご]、[友達|ともだち]と[話して|はなして]、おんがくを[聞きます|ききます]。|Tushdan keyin do'stim bilan gaplashib, musiqa tinglayman.\nT それから[買いもの|かいもの]をして、えいがを[見ます|みます]。[九時|くじ]に[帰ります|かえります]。|Keyin xarid qilib, film ko'raman. Soat to'qqizda qaytaman.\nQ Soat nechada turadi?|8 da|9 da|6 da|10 da\nQ Tushdan oldin nima qiladi?|Kitob o'qib, xat yozadi|Film ko'radi|Xarid qiladi|Musiqa tinglaydi\nQ Uyga soat nechada qaytadi?|9 da|8 da|7 da|11 da\n#10 えいがの日\nT [友達|ともだち]と[映画|えいが]を[見ました|みました]。[英語|えいご]の[映画|えいが]でした。|Do'stim bilan film ko'rdim. Ingliz tilidagi film edi.\nT それから、[駅|えき]の[近く|ちかく]の[店|みせ]でお[茶|ちゃ]を[飲みました|のみました]。|Keyin bekat yaqinidagi do'konda choy ichdik.\nT [店|みせ]で[写真|しゃしん]をとりました。|Do'konda suratga tushdik.\nT [手紙|てがみ]と[写真|しゃしん]を[母|はは]におくります。[父|ちち]にはお[酒|さけ]を[買いました|かいました]。|Onamga xat va surat yuboraman. Otamga sake sotib oldim.\nQ Film qaysi tilda edi?|Ingliz tilida|Yapon tilida|O'zbek tilida|Xitoy tilida\nQ Do'konda nima ichishdi?|Choy|Sake|Qahva|Sharbat\nQ Otasiga nima sotib oldi?|Sake|Choy|Surat|Kitob\n#11 りょこうのじゅんび\nT [来月|らいげつ]、[旅行|りょこう]に[行きます|いきます]。|Kelasi oy sayohatga boraman.\nT [友達|ともだち]にカメラを[借りました|かりました]。わたしは[友達|ともだち]に[本|ほん]を[貸しました|かしました]。|Do'stimdan kamera oldim. Men unga kitob berib turdim.\nT [毎晩|まいばん]、[日本語|にほんご]を[勉強|べんきょう]しています。[先生|せんせい]が[教えて|おしえて]くれます。|Har oqshom yapon tilini o'qiyapman. O'qituvchi o'rgatadi.\nT [母|はは]に[花|はな]を[送りました|おくりました]。[紙|かみ]を[切って|きって]、カードもつくりました。[習った|ならった]かんじを[書きました|かきました]。|Onamga gul yubordim. Qog'oz kesib, otkritka ham yasadim. O'rgangan kanjilarimni yozdim.\nQ Do'stidan nima oldi?|Kamera|Kitob|Pul|Sumka\nQ Onasiga nima yubordi?|Gul|Surat|Choy|Kitob\nQ Har oqshom nima qiladi?|Yapon tilini o'qiydi|Gul ekadi|Sayohat qiladi|Film ko'radi\n#12 雨の日\nT [今日|きょう]は[雨|あめ]です。かさを[使います|つかいます]。|Bugun yomg'ir. Soyabon ishlataman.\nT [駅|えき]の[入り|いり]ぐちで[友達|ともだち]を[待ちます|まちます]。|Bekat kirishida do'stimni kutaman.\nT [店|みせ]の[出|で]ぐちの[近く|ちかく]に[立って|たって]いる[人|ひと]が[友達|ともだち]です。|Do'kon chiqishi yonida turgan kishi — do'stim.\nT [二人|ふたり]で[歩いて|あるいて][行きます|いきます]。[雨|あめ]が[止んだら|やんだら]、かさを[売って|うって]いる[店|みせ]に[入りません|はいりません]。[作った|つくった]おべんとうを[食べます|たべます]。|Ikkimiz piyoda boramiz. Yomg'ir to'xtasa, soyabon do'koniga kirmaymiz. O'zim tayyorlagan tushlikni yeymiz.\nQ Bugun havo qanday?|Yomg'ir|Qor|Issiq|Shamol\nQ Do'stini qayerda kutadi?|Bekat kirishida|Do'kon ichida|Maktab oldida|Uyda\nQ Ular qanday boradi?|Piyoda|Poyezdda|Mashinada|Velosipedda\n#13 わたしのへや\nT [新しい|あたらしい]うちは[広くて|ひろくて][明るい|あかるい]です。|Yangi uyim keng va yorug'.\nT [前|まえ]のうちは[暗くて|くらくて]、まどが[少なかった|すくなかった]です。|Oldingi uyim qorong'i va derazasi kam edi.\nT [今|いま]は[本|ほん]が[多い|おおい]ですから、[重い|おもい]はこがたくさんあります。|Hozir kitobim ko'p, shuning uchun og'ir qutilar talay.\nT [軽い|かるい]かばんは[自分|じぶん]でもちます。[長い|ながい]みちではなく、[短い|みじかい]みちです。[早く|はやく][行けば|いけば]、[悪い|わるい]てんきになりません。|Yengil sumkani o'zim ko'taraman. Yo'l uzun emas, qisqa. Erta borsak, yomon ob-havoga qolmaymiz.\nQ Yangi uy qanday?|Keng va yorug'|Tor va qorong'i|Eski va kichik|Qimmat va uzoq\nQ Nega og'ir qutilar ko'p?|Kitoblari ko'p|Kiyimlari ko'p|Idishlari ko'p|Mebeli ko'p\nQ Yo'l qanday?|Qisqa|Uzun|Tik|Xavfli\n#14 しごと\nT わたしのまちは[便利|べんり]です。[地下鉄|ちかてつ]があります。|Shahrim qulay. Metro bor.\nT [毎朝|まいあさ]、[地下鉄|ちかてつ]で[会社|かいしゃ]へ[行きます|いきます]。|Har tong metroda firmaga boraman.\nT [仕事|しごと]はいそがしいですが、[親切|しんせつ]な[人|ひと]が[多い|おおい]です。|Ish band, lekin mehribon odamlar ko'p.\nT [有名|ゆうめい]な[会社|かいしゃ]ではありませんが、みんな[元気|げんき]です。[利|り]ようする[人|ひと]もふえています。|Mashhur firma emas, lekin hamma tetik. Xizmatdan foydalanuvchilar ham ko'payyapti.\nQ Ishga nimada boradi?|Metroda|Avtobusda|Piyoda|Mashinada\nQ Firmada qanday odamlar ko'p?|Mehribon|Qattiqqo'l|Kamgap|Yangi\nQ Firma mashhurmi?|Yo'q|Ha|Juda mashhur|Aytilmagan\n#15 きょうと\nT [土曜日|どようび]の[夜|よる]、[京|きょう]とへ[行きました|いきました]。|Shanba kechqurun Kiotoga bordim.\nT [京|きょう]とはとうきょうの[西|にし]にあります。|Kioto Tokiodan g'arbda.\nT [駅|えき]の[北口|きたぐち]を[出て|でて]、[南|みなみ]ではなく[東|ひがし]へ[歩きました|あるきました]。|Bekatning shimoliy chiqishidan chiqib, janubga emas, sharqqa yurdim.\nT [日本料理|にほんりょうり]の[店|みせ]で[魚|さかな]を[食べました|たべました]。たくさん[歩いた|あるいた]ので[足|あし]がいたいです。[目|め]もつかれました。|Yapon taomlari do'konida baliq yedim. Ko'p yurganim uchun oyog'im og'riyapti. Ko'zim ham charchadi.\nQ Kiotoga qachon bordi?|Shanba kechqurun|Yakshanba ertalab|Juma tushda|Dushanba kechasi\nQ Bekatdan qaysi tomonga yurdi?|Sharqqa|Janubga|G'arbga|Shimolga\nQ Nimasi og'riyapti?|Oyog'i|Qo'li|Boshi|Tishi\n#16 漢字の勉強\nT わたしは[毎日|まいにち][漢字|かんじ]を[勉強|べんきょう]しています。|Men har kuni kanji o'rganaman.\nT [同じ|おなじ][字|じ]を[何|なん]かいも[書く|かく]のが、わたしの[方|ほう]ほうです。|Bir xil belgini ko'p marta yozish — mening usulim.\nT [先生|せんせい]は「[知らない|しらない]ことばはノートに[書いて|かいて]ください」と[言いました|いいました]。|O'qituvchi: \"Bilmagan so'zingizni daftarga yozing\", dedi.\nT [電車|でんしゃ]を[降りて|おりて]からも、[読み方|よみかた]を[思い出します|おもいだします]。[勉強|べんきょう]が[終わったら|おわったら][寝ます|ねます]。|Poyezddan tushgach ham o'qilishini eslayman. O'qishni tugatgach uxlayman.\nQ Har kuni nima o'rganadi?|Kanji|Ingliz tili|Matematika|Ovqat pishirish\nQ O'qituvchi nima dedi?|Bilmagan so'zni daftarga yozing|Har kuni erta turing|Kitob sotib oling|Ko'p gapiring\nQ O'qish tugagach nima qiladi?|Uxlaydi|Ovqatlanadi|Sayr qiladi|Film ko'radi\n#17 町のとしょ館\nT わたしが[住んで|すんで]いる[町|まち]に[図書館|としょかん]があります。|Men yashaydigan shaharda kutubxona bor.\nT [図書館|としょかん]は[銀行|ぎんこう]の[前|まえ]です。|Kutubxona bank ro'parasida.\nT [今度|こんど]の[日曜日|にちようび]、[友達|ともだち]と[音楽|おんがく]のCDを[借ります|かります]。|Kelasi yakshanba do'stim bilan musiqa diski olamiz.\nT [新しい|あたらしい][服|ふく]を[着て|きて]、おべんとうを[持って|もって][行きます|いきます]。[楽しい|たのしい][一日|いちにち]になるでしょう。|Yangi kiyim kiyib, tushlik olib boraman. Quvnoq kun bo'lsa kerak.\nQ Kutubxona qayerda?|Bank ro'parasida|Bekat yonida|Maktab orqasida|Bog' ichida\nQ Nima olishadi?|Musiqa diski|Film|Jurnal|Surat\nQ O'zi bilan nima olib boradi?|Tushlik|Soyabon|Kamera|Daftar\n#18 四つのきせつ\nT [日本|にほん]には[春|はる]、[夏|なつ]、[秋|あき]、[冬|ふゆ]があります。|Yaponiyada bahor, yoz, kuz, qish bor.\nT [春|はる]は[道|みち]に[花|はな]がさきます。|Bahorda yo'llarda gullar ochiladi.\nT [夏|なつ]はあついので、[体|からだ]に[気|き]をつけます。[病気|びょうき]になったら[病院|びょういん]へ[行きます|いきます]。|Yozda issiq, shuning uchun sog'liqqa e'tibor beraman. Kasal bo'lsam, shifoxonaga boraman.\nT [秋|あき]は[運動|うんどう]にいいきせつです。[冬|ふゆ]はバスに[乗って|のって][食堂|しょくどう]へ[行きます|いきます]。あたらしい[建物|たてもの]の[中|なか]はあたたかいです。|Kuz sport uchun yaxshi fasl. Qishda avtobusga minib oshxonaga boraman. Yangi bino ichi issiq.\nQ Bahorda nima bo'ladi?|Yo'llarda gul ochiladi|Qor yog'adi|Barglar qizaradi|Yomg'ir tinmaydi\nQ Sport uchun qaysi fasl yaxshi?|Kuz|Yoz|Qish|Bahor\nQ Qishda oshxonaga nimada boradi?|Avtobusda|Piyoda|Velosipedda|Poyezdda\n#19 かぞくの写真\nT これはわたしの[家族|かぞく]の[写真|しゃしん]です。[海|うみ]でとりました。|Bu oilamning surati. Dengizda olingan.\nT [兄|あに]は[会社員|かいしゃいん]で、[弟|おとうと]は[高校生|こうこうせい]です。|Akam firma xodimi, ukam litsey o'quvchisi.\nT [姉|あね]は[田中|たなか]さんの[奥|おく]さんです。[田中|たなか]さんの[家内|かない]です。|Opam Tanakaning rafiqasi. Tanaka uni \"xotinim\" deb ataydi.\nT [妹|いもうと]は[時計|とけい]がほしいと[言って|いって]います。わたしは[家|うち]にいるのが[好き|すき]です。|Singlim soat istayman deyapti. Men uyda bo'lishni yaxshi ko'raman.\nQ Surat qayerda olingan?|Dengizda|Tog'da|Uyda|Maktabda\nQ Ukasi kim?|Litsey o'quvchisi|Firma xodimi|Talaba|Shifokor\nQ Singlisi nima istaydi?|Soat|Kamera|Sumka|Kitob\n#20 あたらしい部屋\nT わたしの[部屋|へや]は[三|さん]がいにあります。|Xonam uchinchi qavatda.\nT [朝|あさ]、[窓|まど]を[開けて|あけて]、[天気|てんき]を[見ます|みます]。|Ertalab derazani ochib, ob-havoni ko'raman.\nT [夜|よる]は[窓|まど]を[閉めて|しめて]、[歌|うた]を[聞きます|ききます]。|Kechqurun derazani yopib, qo'shiq tinglayman.\nT [知らない|しらない]ことばの[意味|いみ]を[考えます|かんがえます]。[教室|きょうしつ]で[先生|せんせい]にも[聞きます|ききます]。|Bilmagan so'zning ma'nosini o'ylayman. Sinfxonada o'qituvchidan ham so'rayman.\nQ Xonasi nechanchi qavatda?|3-qavatda|1-qavatda|2-qavatda|5-qavatda\nQ Ertalab nima qiladi?|Derazani ochib, ob-havoni ko'radi|Qo'shiq aytadi|Sport qiladi|Gazeta o'qiydi\nQ Kechqurun nima tinglaydi?|Qo'shiq|Radio yangiligi|Dars yozuvi|Yomg'ir ovozi\n".trim().split('\n')){if(l[0]==='#'){const [n,...t]=l.slice(1).split(' ');u=SAMT[n]={title:t.join(' '),t:[],q:[]}}
   else if(l[0]==='T'){const i=l.lastIndexOf('|');u.t.push([l.slice(2,i),l.slice(i+1)])}else if(l[0]==='Q'){const [q,...o]=l.slice(2).split('|');u.q.push([q,o])}}}
@@ -670,6 +797,7 @@ const samPass=n=>STAGES.every(([k])=>(samRec(n)[k]||0)>=80);
 function samPut(n,k,v){G.sam=G.sam||{};G.sam[n]=G.sam[n]||{};G.sam[n][k]=v;saveG()}
 function samMerge(o){for(const n in o||{}){G.sam=G.sam||{};const d=G.sam[n]=G.sam[n]||{};for(const k in o[n]){if(k[0]==='b'){if((o[n][k][1]||0)>(d[k]?.[1]||0))d[k]=o[n][k]}else d[k]=Math.max(d[k]||0,o[n][k])}}}
 function ruby(s){const out=[];let last=0;for(const m of s.matchAll(/\[([^|\]]+)\|([^\]]+)\]/g)){out.push(s.slice(last,m.index),$('ruby',{},m[1],$('rt',{},m[2])));last=m.index+m[0].length}out.push(s.slice(last));return out}
+const contBtn=(n,key)=>{const s=V.runs[n+':'+key];return s?$('button',{class:'pri',on:()=>samRun(s.qs,s.n,s.key,s.i,s.good)},`続き Davom etish (${s.i+1}/${s.qs.length})`):null};
 const samGo=(n,s='t')=>{samU=n;samS=s;tab='samurai';home();scrollTo(0,0)};
 function vSam(){samU?samUnit(samU):samHome()}
 function samHome(){
@@ -686,7 +814,7 @@ function samUnit(n){const u=SAMT[n],r=samRec(n);
     $('div',{class:'row'},...[...STAGES,['b','本','Kitob mashqlari']].map(([k,i,l])=>$('button',{class:'seg','aria-pressed':samS===k,on:()=>{samS=k;rerender()}},`${i} ${l}${r[k]!=null?' · '+r[k]+'%':''}`))));
   if(samS==='t')samText(n);else if(samS==='b')samBook(n);else{
     const info={r:["So'z yozilgan. To'g'ri o'qilishini tanlang.",()=>samRead(n)],w:["O'qilishi va ma'nosi berilgan. To'g'ri yozilishini tanlang.",()=>samWrite(n)],o:['Bo\'laklarni matndagi tartibda bosib, gap tuzing.',()=>samOrder(n)]}[samS];
-    app.append($('div',{class:'card'},$('p',{},info[0]),r[samS]!=null?$('p',{class:'mute'},`Eng yaxshi natija: ${r[samS]}%`):null,$('div',{class:'row'},$('button',{class:'pri',on:info[1]},'Mashqni boshlash'),
+    app.append($('div',{class:'card'},$('p',{},info[0]),r[samS]!=null?$('p',{class:'mute'},`Eng yaxshi natija: ${r[samS]}%`):null,$('div',{class:'row'},contBtn(n,samS),$('button',{class:contBtn(n,samS)?'':'pri',on:info[1]},contBtn(n,samS)?'Boshidan boshlash':'Mashqni boshlash'),
       samS==='w'?$('button',{on:()=>write(U[n-1].k,0,()=>samGo(n,'w'))},'✍️ Kanjilarni chizib yozish'):null)))}}
 function samText(n){const u=SAMT[n];
   const box=$('div',{class:'card story'+(furi?'':' nofuri')},$('div',{class:'row'},
@@ -694,7 +822,7 @@ function samText(n){const u=SAMT[n];
     $('button',{on:()=>{try{playing?.stop()}catch(e){}window.speechSynthesis?.cancel()}},'⏹'),
     $('button',{class:'seg','aria-pressed':furi,on:()=>{furi=!furi;rerender()}},'Furigana'),$('button',{class:'seg','aria-pressed':uzOn,on:()=>{uzOn=!uzOn;rerender()}},'Tarjima')),
     ...u.t.map(([j,z])=>$('div',{class:'line'},$('p',{lang:'ja'},...ruby(j)),uzOn?$('p',{class:'mute'},z):null)));
-  app.append(box,$('div',{class:'card'},$('h2',{},'Matn bo\'yicha savollar'),$('p',{class:'mute'},'Avval tarjimasiz o\'qib ko\'ring.'),$('button',{class:'pri',on:()=>samRun(u.q.map(([q,o])=>({ask:q,opts:shuf(o),ans:o[0]})),n,'t')},'Savollarga o\'tish')))}
+  app.append(box,$('div',{class:'card'},$('h2',{},'Matn bo\'yicha savollar'),$('p',{class:'mute'},'Avval tarjimasiz o\'qib ko\'ring.'),contBtn(n,'t'),$('button',{class:contBtn(n,'t')?'':'pri',on:()=>samRun(u.q.map(([q,o])=>({ask:q,opts:shuf(o),ans:o[0]})),n,'t')},'Savollarga o\'tish')))}
 function samPick(all,x,f){const s=new Set([f(x)]),o=[f(x)];for(const y of shuf(all)){if(o.length===4)break;if(!s.has(f(y))){s.add(f(y));o.push(f(y))}}return shuf(o)}
 const readQ=(x,pool)=>({ask:"Qanday o'qiladi?",body:x.w,ans:x.r,opts:samPick(pool,x,y=>y.r),note:`${x.w}（${x.r}） ${x.m}`});
 const writeQ=(x,pool)=>({ask:'Qaysi yozuv to\'g\'ri?',body:x.r,sub:x.m,ans:x.w,opts:samPick(pool,x,y=>y.w),note:`${x.w}（${x.r}） ${x.m}`});
@@ -705,14 +833,15 @@ const chunks=j=>j.split(/(?<=(?:から|まで|は|が|を|に|で|へ|と|の|�
 const samOrder=n=>samRun(shuf(SAMT[n].t.flatMap(([j,z])=>j.split(/(?<=。)/).filter(Boolean).map((p,i,a)=>({p:chunks(p),z:a.length===1?z:z.split(/(?<=[.?!])\s+/)[i]||z})))
   .filter(x=>x.p.length>=3&&x.p.length<=7)).slice(0,6).map(x=>({ask:'Gapni tuzing',order:x.p,sub:x.z})),n,'o');
 function samRun(qs,n,key,i=0,good=0){
-  ses={};setFocus(true);app.textContent='';scrollTo(0,0);
+  const id=n+':'+key;ses={};setFocus(true);app.textContent='';scrollTo(0,0);
+  if(i<qs.length){V.runs[id]={qs,n,key,i,good};vput({run:{t:'sam',id}})}else{delete V.runs[id];vput({run:null})}
   const back=()=>samGo(typeof n==='number'?n:0,key);
   if(!qs.length){app.append($('p',{},'Bu mashq uchun savol yo\'q.'),$('button',{on:back},'Orqaga'));return}
   if(i>=qs.length){const pct=Math.round(good/qs.length*100),best=Math.max(pct,samRec(n)[key]||0);samPut(n,key,best);petals(pct>=80?40:10);
     app.append($('div',{class:'card center'},$('h1',{},pct>=80?'お見事! Qoyil!':'七転び八起き. Yana bir bor!'),$('p',{},`${good} / ${qs.length} to'g'ri (${pct}%)`),
       $('div',{class:'row mid-row'},$('button',{class:'pri',on:back},'Bo\'limga qaytish'),$('button',{on:()=>samRun(shuf(qs),n,key)},'Qayta urinish'))));return}
   const q=qs[i],fb=$('div',{'aria-live':'polite'});
-  const finish=ok=>{if(G.last!==dkey()){G.days=G.last===dkey(1)?G.days+1:1;G.last=dkey()}addXP(ok?5:0);saveG();
+  const finish=ok=>{if(i+1<qs.length){V.runs[id]={qs,n,key,i:i+1,good:good+(ok?1:0)};vput({})}else{delete V.runs[id];samPut(n,key,Math.max(Math.round((good+(ok?1:0))/qs.length*100),samRec(n)[key]||0));vput({run:null})}if(G.last!==dkey()){G.days=G.last===dkey(1)?G.days+1:1;G.last=dkey()}addXP(ok?5:0);saveG();
     const nb=$('button',{class:'pri',on:()=>samRun(qs,n,key,i+1,good+(ok?1:0))},'Keyingisi');
     fb.append($('p',{},$('b',{},ok?"正 To'g'ri! +5 ball":"✕ Noto'g'ri")),q.order?$('p',{lang:'ja'},...ruby(q.order.join(''))):$('p',{},ok?(q.note||''):(q.note||`To'g'ri javob: ${q.ans}`)),nb);nb.scrollIntoView({block:'nearest'})};
   app.append($('div',{class:'row'},$('button',{on:back},'Chiqish'),$('span',{class:'mute'},`${i+1} / ${qs.length}`)),meter(i/qs.length*100),
@@ -926,7 +1055,6 @@ function applyLang(){const l=G.lang||'uz';document.documentElement.lang=l;
 pull();
 /* boshqa qurilmadagi natijalarni qaytib kelganda olish */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&store)pull()});
-applyLang();home();
+applyLang();home();restore();if(!G.profile?.v)face();
 </script>
-
 </body></html>
