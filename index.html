@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Samurai</title>
+<!doctype html><html lang="uz"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!--seo--><meta name="description" content="Yapon tilini o'zbek tilida bepul o'rganing: 220 kanji, hiragana va katakana testlari, yozish va tinglash mashqlari, JLPT N5 boshlovchilar uchun. Learn Japanese kanji for free."><link rel="canonical" href="https://samurai-jpn.github.io/samurai/"><meta property="og:type" content="website"><meta property="og:title" content="Samurai: yapon tilini o'rganish. Kanji, hiragana, katakana testlari"><meta property="og:description" content="Yapon tilini o'zbek tilida bepul o'rganing: 220 kanji, hiragana va katakana testlari, yozish va tinglash mashqlari, JLPT N5 boshlovchilar uchun. Learn Japanese kanji for free."><meta property="og:url" content="https://samurai-jpn.github.io/samurai/"><meta property="og:image" content="https://samurai-jpn.github.io/samurai/icon-512.png"><!--/seo--></head><body>
+<title>Samurai: yapon tilini o'rganish. Kanji, hiragana, katakana testlari</title>
 <meta name="claude:search" content="Samurai: yapon tilini o'zbek, ingliz yoki yapon tilida o'rganish. Hiragana, katakana va 220 kanji testlari, yozish mashqi, o'qish taymeri, dam olish videolari. Sakura, snow and maple seasonal themes, light and dark.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@500;700;900&display=swap">
 <style>
@@ -152,6 +152,7 @@ body.hasface{overflow:hidden}.hello{display:flex;gap:10px;align-items:baseline;f
 .listen{font-size:1.2rem;padding:18px 26px}.clock{margin-left:auto}.star{font-size:1.2rem}.star[aria-pressed=true]{color:#e8a200}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-weight:700}.gbtn b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#4285f4;font-size:1.05rem}
 .lrow{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}.lrow b{width:2rem}.lrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lrow.me{background:var(--okbg);border-radius:12px;font-weight:700}
+.gate{position:fixed;inset:0;z-index:1000;display:flex;overflow:auto;padding:16px;background:rgba(10,12,20,.82)}.gate .card{margin:auto;max-width:420px;width:100%}
 .fbk{display:flex;flex-direction:column;gap:8px}.fbk .tg{text-align:center}
 .top{display:flex;gap:8px;align-items:center;margin-bottom:12px}.logo{margin-right:auto;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--card) 90%,transparent);border-radius:99px;padding:5px 14px 5px 8px;min-width:0}
 .logo b{font:900 1rem var(--jp);background:var(--ac);color:var(--acfg);border-radius:99px;padding:3px 8px;white-space:nowrap}.logo span{font-weight:800;font-size:.92rem}
@@ -874,7 +875,7 @@ function cloudStart(){
     if(!window.firebase)for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'])await addScript(FB_SRC+f);
     if(!firebase.apps.length)firebase.initializeApp(FB_CFG);
     cloud.auth=firebase.auth();cloud.db=firebase.firestore();cloud.ready=true;
-    cloud.auth.onAuthStateChanged(u=>{cloud.user=u;cloud.state=u?'Yuklanmoqda…':'';if(!u)sync="Natijalar shu brauzerda saqlanadi.";if(u&&claimDevice(u.uid))cloudSync();else if(!ses&&tab==='profile')rerender()});
+    cloud.auth.onAuthStateChanged(u=>{cloud.user=u;cloud.authSeen=true;cloud.state=u?'Yuklanmoqda…':'';if(!u)sync="Natijalar shu brauzerda saqlanadi.";if(u&&claimDevice(u.uid))cloudSync();else if(!ses&&tab==='profile')rerender();gate()});
   })().catch(()=>{cloudStarting=null;cloud.state="Internet yo'q: kirish keyinroq ishlaydi."});
 }
 /* tugma bosilganda oyna bloklanmasligi uchun kutubxona oldindan yuklangan bo'ladi */
@@ -908,11 +909,32 @@ function boardCard(){
   return $('div',{class:'card'},$('h2',{},'🏆 Reyting'),list);
 }
 
+/* kirish majburiy: Google hisobisiz ilova ochilmaydi (faqat o'z saytida) */
+function gate(){
+  const need=cloud.on&&G.profile?.v&&!cloud.user&&!document.querySelector('.face')&&(cloud.authSeen||!readLS('kjuid',''));
+  let g=document.querySelector('.gate');
+  if(!need){if(g){g.remove();for(const e of document.body.children)e.inert=false;document.body.style.overflow=''}return}
+  if(g)return;
+  const inApp=/Instagram|FBAN|FBAV|Telegram|Line\/|; wv\)/.test(navigator.userAgent);
+  const note=$('p',{class:'mute','aria-live':'polite'});
+  const copy=()=>navigator.clipboard.writeText(location.href).then(()=>note.textContent='Link nusxalandi. Chrome yoki Safari’ga qo\'ying.',()=>note.textContent=location.href);
+  g=$('div',{class:'gate',role:'dialog','aria-modal':'true','aria-label':'Google bilan kirish'},$('div',{class:'card'},
+    $('h2',{},`⚔️ ${G.profile.name||'Samurai'}, oxirgi qadam`),
+    $('p',{},'Davom etish uchun Google bilan kiring. Natijangiz saqlanadi va boshqa qurilmada ham ochiladi.'),
+    inApp?$('p',{},$('b',{},'Siz ilova ichidagi brauzerdasiz. Google kirishi bu yerda ishlamasligi mumkin: linkni Chrome yoki Safari’da oching.')):null,
+    googleBtn(),
+    $('button',{class:'seg',on:copy},'Kirolmadingizmi? Linkni nusxalash'),note,
+    $('p',{class:'mute'},'Ismingiz, email manzilingiz va natijalaringiz ilova muallifiga ko\'rinadi. Reytingda ismingiz va balingiz boshqalarga ko\'rinadi.')));
+  for(const e of document.body.children)e.inert=true;
+  document.body.append(g);document.body.style.overflow='hidden';
+}
+
 if(cloud.on){
   const flush0=flush;flush=function(){cloudSoon();return flush0()};
   document.addEventListener('visibilitychange',()=>{if(cloud.user)cloudSync()});
   addEventListener('online',()=>{cloudStart();cloudSync()});
   setTimeout(cloudStart,300);
+  setTimeout(()=>{new MutationObserver(gate).observe(document.body,{childList:true});gate()});
 }
 /* ===== kirish oynasi, fikr yuborish, qolgan joyni tiklash ===== */
 const BOT='Samurai_Feedback_bot';
