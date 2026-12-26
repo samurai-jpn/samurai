@@ -153,6 +153,14 @@ body.hasface{overflow:hidden}.hello{display:flex;gap:10px;align-items:baseline;f
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-weight:700}.gbtn b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#4285f4;font-size:1.05rem}
 .lrow{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}.lrow b{width:2rem}.lrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lrow.me{background:var(--okbg);border-radius:12px;font-weight:700}
 .gate{position:fixed;inset:0;z-index:1000;display:flex;overflow:auto;padding:16px;background:rgba(10,12,20,.82)}.gate .card{margin:auto;max-width:420px;width:100%}
+.langsw{display:flex;gap:6px;justify-content:center;margin-bottom:8px}.langsw button{padding:6px 14px;min-height:0;border-radius:99px;font-size:.85rem}.face .langsw button{padding:6px 14px}.face .langsw button[aria-pressed=true]{background:#ffd27d;color:#2b1640;font-weight:800}.gate .langsw button[aria-pressed=true]{background:#1d0f2e;color:#fff;font-weight:800}
+.promo{position:fixed;left:0;right:0;top:0;z-index:19;display:flex;gap:8px;align-items:center;height:48px;padding:env(safe-area-inset-top,0px) 8px 0;background:linear-gradient(90deg,#c2283f,#ff7a3d);color:#fff;box-shadow:0 4px 14px #0003}
+.promo .run{flex:1;min-width:0;overflow:hidden;white-space:nowrap;font-weight:700;font-size:.92rem}.promo .run span{display:inline-block;padding-left:100%;animation:promo 14s linear infinite}
+.promo .run.still{white-space:normal;font-size:.8rem;line-height:1.3}.promo .run.still span{padding:0;animation:none}@keyframes promo{to{transform:translateX(-100%)}}
+.promo button{font:inherit;cursor:pointer;border:0;border-radius:99px;box-shadow:none;min-height:0}.promo .get{background:#fff;color:#c2283f;font-weight:800;padding:7px 12px;white-space:nowrap}.promo .x{background:transparent;color:#fff;font-size:1.4rem;padding:0 8px}
+body.haspromo{padding-top:calc(48px + env(safe-area-inset-top,0px))}
+@media(min-width:900px){body.haspromo nav{top:48px}}
+@media(prefers-reduced-motion:reduce){.promo .run{white-space:normal;font-size:.8rem}.promo .run span{padding:0;animation:none}}
 .fbk{display:flex;flex-direction:column;gap:8px}.fbk .tg{text-align:center}
 .top{display:flex;gap:8px;align-items:center;margin-bottom:12px}.logo{margin-right:auto;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--card) 90%,transparent);border-radius:99px;padding:5px 14px 5px 8px;min-width:0}
 .logo b{font:900 1rem var(--jp);background:var(--ac);color:var(--acfg);border-radius:99px;padding:3px 8px;white-space:nowrap}.logo span{font-weight:800;font-size:.92rem}
@@ -817,6 +825,27 @@ function installCard(){
   app.append($('div',{class:'card'},$('h2',{},"📲 Ilova sifatida o'rnatish"),$('p',{},'Bosh ekranda belgi paydo bo\'ladi va internetsiz ham ishlaydi.'),
     installEv?$('button',{class:'pri',on:async()=>{installEv.prompt();await installEv.userChoice;installEv=null;rerender()}},"O'rnatish"):$('p',{class:'mute'},ios?'iPhone: Safari’da «Ulashish» tugmasi → «Bosh ekranga qo\'shish».':'Brauzer menyusida «Ilovani o\'rnatish» yoki «Bosh ekranga qo\'shish»ni bosing.')));
 }
+
+/* vaqti-vaqti bilan tepadan o'tadigan "ilovani o'rnating" yozuvi (faqat o'z saytida) */
+if(OWN){
+  const flag=v=>{try{if(v===undefined)return localStorage.kjinst;v?localStorage.kjinst=1:delete localStorage.kjinst}catch(e){}};
+  const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone||flag();
+  let next=Date.now()+12000,until=0;
+  const hide=()=>{document.querySelector('.promo')?.remove();document.body.classList.remove('haspromo')};
+  const show=()=>{
+    const msg=$('span',{},'📲 Samurai\'ni o\'rnating: bir bosishda ochiladi, internetsiz ham ishlaydi, bepul.'),run=$('div',{class:'run'},msg);
+    const go=async()=>{if(installEv){installEv.prompt();await installEv.userChoice;installEv=null;hide();return}
+      run.classList.add('still');msg.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'iPhone: Safari’da «Ulashish» tugmasi → «Bosh ekranga qo\'shish».':'Brauzer menyusida «Ilovani o\'rnatish» yoki «Bosh ekranga qo\'shish»ni bosing.';until=Date.now()+20000};
+    document.body.append($('div',{class:'promo',role:'region','aria-label':tr('O\'rnatish')},run,$('button',{class:'get',on:go},'O\'rnatish'),
+      $('button',{class:'x','aria-label':tr('Chiqish'),on:()=>{hide();next=Date.now()+15*60000}},'×')));
+    document.body.classList.add('haspromo');until=Date.now()+30000;
+  };
+  setInterval(()=>{const now=Date.now(),busy=ses||document.querySelector('.face,.gate'),on=document.querySelector('.promo');
+    if(on){if(busy||installed()||now>until)hide();return}
+    if(!busy&&!installed()&&!document.hidden&&now>=next){next=now+5*60000;show()}},2000);
+  addEventListener('appinstalled',()=>{flag(1);hide()});
+  addEventListener('beforeinstallprompt',()=>flag(0));
+}
 /* ===== Google bilan kirish, umumiy natija, reyting (faqat o'z saytida) ===== */
 /* Bu sozlama maxfiy emas: ma'lumotni Firestore qoidalari himoya qiladi (firestore.rules) */
 const FB_CFG={apiKey:'AIzaSyAEVCxPbG0xjbL4yuZEru6dEb2beFVK2hI',authDomain:'samurai-jpn.firebaseapp.com',projectId:'samurai-jpn',storageBucket:'samurai-jpn.firebasestorage.app',messagingSenderId:'823450613270',appId:'1:823450613270:web:4fb2bf603ef34645d26737'};
@@ -923,12 +952,13 @@ function gate(){
   const note=$('p',{class:'mute','aria-live':'polite'});
   const copy=()=>navigator.clipboard.writeText(location.href).then(()=>note.textContent='Link nusxalandi. Chrome yoki Safari’ga qo\'ying.',()=>note.textContent=location.href);
   g=$('div',{class:'gate',role:'dialog','aria-modal':'true','aria-label':'Google bilan kirish'},$('div',{class:'card'},
+    langSwitch(()=>{document.querySelector('.gate')?.remove();gate()}),
     $('h2',{},`⚔️ ${G.profile.name||'Samurai'}, oxirgi qadam`),
     $('p',{},'Davom etish uchun Google bilan kiring. Natijangiz saqlanadi va boshqa qurilmada ham ochiladi.'),
     inApp?$('p',{},$('b',{},'Siz ilova ichidagi brauzerdasiz. Google kirishi bu yerda ishlamasligi mumkin: linkni Chrome yoki Safari’da oching.')):null,
     googleBtn(),
     $('button',{class:'seg',on:copy},'Kirolmadingizmi? Linkni nusxalash'),note,
-    $('p',{class:'mute'},'Ismingiz, email manzilingiz va natijalaringiz ilova muallifiga ko\'rinadi. Reytingda ismingiz va balingiz boshqalarga ko\'rinadi.')));
+    $('p',{class:'mute'},"🔒 Maxfiyligingiz himoyada. Google parolingiz ilovaga berilmaydi. Ism va email faqat hisobingizni yuritish va ilovani yaxshilash uchun ishlatiladi: ular sotilmaydi va reklama uchun boshqalarga berilmaydi. Emailingizni faqat ilova muallifi ko'radi. Reytingda faqat ism va ball ko'rinadi, buni Profil bo'limida istalgan payt o'chirib qo'yasiz.")));
   for(const e of document.body.children)e.inert=true;
   document.body.append(g);document.body.style.overflow='hidden';
 }
@@ -958,33 +988,38 @@ return `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hid
 <path d="M0 40q50 6 90 44M38 47q4 20-6 34" stroke="#120a1f" stroke-width="5" fill="none"/>
 ${[[20,38,7,1],[48,50,8,1],[70,64,7,1],[92,88,8,1],[33,80,7,1],[56,42,6,.9],[110,120,6,.8],[330,130,6,.8],[255,75,5,.7],[140,100,5,.7]].map(p=>petal(...p)).join('')}
 </svg>`})();
+/* UZ / EN tugmasi: ro'yxatdan o'tish va kirish oynasida. G.st o'zgarmaydi: bulutdagi sozlamalar ustidan yozilmasin */
+function langSwitch(redraw){
+  return $('div',{class:'langsw',role:'group','aria-label':'Language'},...[['uz',"O'zbekcha"],['en','English']].map(([v,l])=>$('button',{type:'button',lang:v,'aria-pressed':(G.lang||'uz')===v,on:()=>{G.lang=v;applyLang();saveG();if(!ses)rerender();redraw()}},l)));
+}
 function face(edit){
   if(document.querySelector('.face'))return;
   const p=G.profile||{},first=!edit&&!G.faceXP;let level=p.level||'new',goal=G.goal||50,nameV=p.name||'',userV=p.user||'';
   const body=$('div',{class:'fbody'}),bar=$('div',{class:'fsteps','aria-hidden':'true'},$('i'),$('i'),$('i'),$('i'));
   const art=$('div',{class:'fart'});art.innerHTML=ART;art.append($('div',{class:'fbrand'},$('b',{lang:'ja'},'侍'),'SAMURAI'));
   for(let k=0;k<14;k++){const f=$('span',{class:'fpetal','aria-hidden':'true'});f.style.left=(k*37)%100+'%';f.style.animationDelay=-(k*1.3)+'s';f.style.animationDuration=7+k%5+'s';art.append(f)}
-  const box=$('div',{class:'face',role:'dialog','aria-modal':'true','aria-label':"Ro'yxatdan o'tish"},$('div',{class:'fwrap'},art,$('div',{class:'fcard'},bar,body)));
+  const box=$('div',{class:'face',role:'dialog','aria-modal':'true','aria-label':"Ro'yxatdan o'tish"},$('div',{class:'fwrap'},art,$('div',{class:'fcard'},langSwitch(()=>{box.querySelector('.langsw').replaceWith(langSwitch(redraw));redraw()}),bar,body)));
   const close=()=>{box.remove();document.body.classList.remove('hasface')};
   const step=(n,...kids)=>{[...bar.children].forEach((b,k)=>b.classList.toggle('on',k<=n));body.textContent='';body.append(...kids.filter(Boolean));box.scrollTop=0};
+  let cur=null;const redraw=()=>cur&&cur();
   const cta=(t,fn)=>$('button',{class:'fcta',on:fn},t);
-  const hook=()=>step(0,
+  const hook=()=>{cur=hook;step(0,
     $('div',{class:'fbadge'},'⚡ Bepul · parolsiz · 1 daqiqa'),
     $('h1',{},'Yapon yozuvi qo\'rqinchlimi? ',$('em',{},'Birinchi kanjini 5 soniyada taniysiz.')),
     $('p',{},'O\'yin kabi mashqlar bilan kanji ustasiga aylaning.'),
     cta('⚔️ Sinab ko\'raman',quiz),
     $('div',{class:'fstats'},...[['220','kanji'],['20','bo\'lim'],['208','kana belgi'],['3','til']].map(([n,l])=>$('div',{},$('b',{},n),$('span',{},l)))),
     $('button',{class:'flink',on:form},'Sinovsiz ro\'yxatdan o\'tish'),
-    cloud.on?googleBtn('Hisobim bor: Google bilan kirish'):null);
-  const quiz=()=>{const msg=$('p',{class:'fmsg','aria-live':'polite'},'Rasmga o\'xshaydi. Sizningcha, bu nima?'),big=$('div',{class:'fbig',lang:'ja'},'山');let done=false;
+    cloud.on?googleBtn('Hisobim bor: Google bilan kirish'):null)};
+  const quiz=()=>{cur=quiz;const msg=$('p',{class:'fmsg','aria-live':'polite'},'Rasmga o\'xshaydi. Sizningcha, bu nima?'),big=$('div',{class:'fbig',lang:'ja'},'山');let done=false;
     const opts=$('div',{class:'fopts'},...[['🌊 Daryo',0],['⛰️ Tog\'',1],['🔥 Olov',0],['🌳 Daraxt',0]].map(([t,ok])=>$('button',{on:e=>{if(done)return;
       if(!ok){e.currentTarget.classList.add('no');msg.textContent='Yaqin! Uchta cho\'qqiga yana qarang 👀';return}
       done=true;e.currentTarget.classList.add('ok');big.classList.add('win');msg.textContent=(first?'+10 ball! ':'')+'Birinchi kanjingiz: 山 (やま) — tog\'.';
-      if(first){G.faceXP=1;addXP(10);saveG()}
+      if(first&&!G.faceXP){G.faceXP=1;addXP(10);saveG()}
       body.append(cta('Ballimni saqlash →',form))}},t)));
     step(1,$('h2',{},'Bu kanji nimani bildiradi?'),big,msg,opts)};
-  const form=()=>{const name=$('input',{type:'text',maxlength:'30',autocomplete:'given-name',placeholder:'Masalan: Aziz','aria-label':'Ismingiz'}),
-      user=$('input',{type:'text',maxlength:'30',autocomplete:'username',placeholder:'@username (ixtiyoriy)','aria-label':'Username'}),err=$('p',{class:'ferr','aria-live':'polite'});
+  const form=()=>{cur=()=>{const n=box.querySelector('input[autocomplete=given-name]'),u=box.querySelector('input[autocomplete=username]');if(n){nameV=n.value;userV=u.value}form()};const name=$('input',{type:'text',maxlength:'30',autocomplete:'given-name',placeholder:tr('Masalan: Aziz'),'aria-label':tr('Ismingiz')}),
+      user=$('input',{type:'text',maxlength:'30',autocomplete:'username',placeholder:tr('@username (ixtiyoriy)'),'aria-label':'Username'}),err=$('p',{class:'ferr','aria-live':'polite'});
     name.value=nameV;user.value=userV;
     const lv=$('div',{class:'fchips'},...LEVELS.map(([v,l])=>$('button',{type:'button','aria-pressed':level===v,on:e=>{level=v;[...lv.children].forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget))}},l)));
     const go=()=>{nameV=name.value.trim();userV=user.value.trim();if(!nameV){err.textContent='Samurayga ism kerak. Ismingizni yozing.';name.focus();return}edit?save():pledge()};
@@ -992,11 +1027,11 @@ function face(edit){
     step(2,$('h2',{},edit?'Profilni tahrirlash':G.faceXP?'Zo\'r boshladingiz! Kimga yozib qo\'yamiz?':'Kimga yozib qo\'yamiz?'),
       $('label',{},'Ismingiz',name),$('label',{},'Username',user),$('div',{},'Yapon tilini qanchalik bilasiz?',lv),err,cta(edit?'Saqlash':'Davom etish →',go),
       edit?$('button',{class:'flink',on:close},'Bekor qilish'):null)};
-  const pledge=()=>step(2,$('h2',{},`${nameV}-san, kuniga qancha mashq qilasiz?`),$('p',{},'Kichik maqsad ham yetadi, muhimi har kuni.'),
-    $('div',{class:'fgoals'},...[[30,'🌱 Yengil','30 ball'],[50,'🔥 Odatiy','50 ball'],[100,'⚔️ Jiddiy','100 ball']].map(([v,t,d])=>$('button',{on:()=>{goal=v;card()}},$('b',{},t),$('span',{},d),v===50?$('small',{},'Tavsiya'):null))));
-  const card=()=>step(3,$('h2',{},'Samuray kartangiz tayyor 🎉'),
+  const pledge=()=>{cur=pledge;step(2,$('h2',{},`${nameV}-san, kuniga qancha mashq qilasiz?`),$('p',{},'Kichik maqsad ham yetadi, muhimi har kuni.'),
+    $('div',{class:'fgoals'},...[[30,'🌱 Yengil','30 ball'],[50,'🔥 Odatiy','50 ball'],[100,'⚔️ Jiddiy','100 ball']].map(([v,t,d])=>$('button',{on:()=>{goal=v;card()}},$('b',{},t),$('span',{},d),v===50?$('small',{},'Tavsiya'):null))))};
+  const card=()=>{cur=card;step(3,$('h2',{},'Samuray kartangiz tayyor 🎉'),
     $('div',{class:'fpass'},$('b',{lang:'ja'},'侍'),$('div',{},$('strong',{},nameV),$('span',{},userV||LEVELS.find(l=>l[0]===level)[1]),$('span',{},'Unvon: 見習い · Shogird'),$('span',{},`Kunlik maqsad: ${goal} ball`))),
-    $('p',{},'Keyingi unvon 学生 — 200 ballda.'),meter((G.xp||0)/2),cta('始 Yo\'lni boshlash',save));
+    $('p',{},'Keyingi unvon 学生 — 200 ballda.'),meter((G.xp||0)/2),cta('始 Yo\'lni boshlash',save))};
   const save=()=>{G.profile={name:nameV,user:userV,level,at:Date.now(),v:2};if(!edit){G.goal=goal;G.st=Date.now()}saveG();close();if(!ses)rerender();if(!edit)petals(40)};
   document.body.classList.add('hasface');document.body.append(box);edit?form():hook();
 }
@@ -1008,7 +1043,7 @@ function feedbackCards(){
   const p=G.profile||{},head=k=>`Samurai · ${k}\nIsm: ${p.name||'-'}${p.user?' ('+p.user+')':''}\n\n`;
   app.append($('div',{class:'card'},$('h2',{},'Profil'),$('p',{},p.name?`${p.name} ${p.user||''}`:'Ism kiritilmagan'),$('button',{on:()=>face(true)},'Ismni o\'zgartirish')),
     $('div',{class:'card'},$('h2',{},'💬 Taklif va fikrlar'),$('p',{},'Tugmani bosing: Telegram tayyor shablon bilan ochiladi. Yozib, yuboring.'),
-      $('div',{class:'fbk'},...FB_KINDS.map(([i,k,t])=>$('a',{class:'tg',href:`https://t.me/${BOT}?text=${encodeURIComponent(head(k)+t)}`,target:'_blank',rel:'noopener'},`${i} ${k}`))),
+      $('div',{class:'fbk'},...FB_KINDS.map(([i,k,t])=>$('a',{class:'tg',href:`https://t.me/${BOT}?text=${encodeURIComponent(head(k)+tr(t))}`,target:'_blank',rel:'noopener'},`${i} ${k}`))),
       $('p',{class:'mute'},'Birinchi marta «Start» tugmasi chiqsa, bosing va ilovaga qaytib tugmani yana bir marta bosing.')));
 }
 
@@ -1274,6 +1309,87 @@ Kanji ustasi~Kanji doctor~博士
 kanji~kanji~漢字`;
 const DICT={en:new Map(),ja:new Map()};
 for(const l of UI.split('\n')){const [u,e,j]=l.split('~');DICT.en.set(u.trim(),e.trim());DICT.ja.set(u.trim(),j.trim())}
+for(const l of `⚡ Bepul · parolsiz · 1 daqiqa~⚡ Free · no password · 1 minute
+Yapon yozuvi qo'rqinchlimi?~Scared of Japanese writing?
+Birinchi kanjini 5 soniyada taniysiz.~Recognise your first kanji in 5 seconds.
+O'yin kabi mashqlar bilan kanji ustasiga aylaning.~Become a kanji master with game-like practice.
+⚔️ Sinab ko'raman~⚔️ Let me try
+bo'lim~units
+kana belgi~kana signs
+til~languages
+Sinovsiz ro'yxatdan o'tish~Register without the quiz
+Hisobim bor: Google bilan kirish~I have an account: sign in with Google
+Rasmga o'xshaydi. Sizningcha, bu nima?~It looks like a picture. What do you think it is?
+🌊 Daryo~🌊 River
+⛰️ Tog'~⛰️ Mountain
+🔥 Olov~🔥 Fire
+🌳 Daraxt~🌳 Tree
+Yaqin! Uchta cho'qqiga yana qarang 👀~Close! Look at the three peaks again 👀
++10 ball! Birinchi kanjingiz: 山 (やま) — tog'.~+10 XP! Your first kanji: 山 (やま), mountain.
+Birinchi kanjingiz: 山 (やま) — tog'.~Your first kanji: 山 (やま), mountain.
+Ballimni saqlash →~Save my points →
+Bu kanji nimani bildiradi?~What does this kanji mean?
+Masalan: Aziz~e.g. Aziz
+@username (ixtiyoriy)~@username (optional)
+Samurayga ism kerak. Ismingizni yozing.~A samurai needs a name. Type yours.
+Profilni tahrirlash~Edit profile
+Zo'r boshladingiz! Kimga yozib qo'yamiz?~Great start! Who should we save it for?
+Kimga yozib qo'yamiz?~Who should we save it for?
+Ismingiz~Your name
+Yapon tilini qanchalik bilasiz?~How much Japanese do you know?
+Endi boshlayapman~Just starting
+Biroz bilaman~I know a little
+N5 va undan yuqori~N5 or higher
+Saqlash~Save
+Davom etish →~Continue →
+Bekor qilish~Cancel
+Kichik maqsad ham yetadi, muhimi har kuni.~A small goal is enough. What matters is every day.
+🌱 Yengil~🌱 Easy
+🔥 Odatiy~🔥 Regular
+⚔️ Jiddiy~⚔️ Serious
+Tavsiya~Recommended
+Samuray kartangiz tayyor 🎉~Your samurai card is ready 🎉
+Unvon: 見習い · Shogird~Rank: 見習い · Apprentice
+Keyingi unvon 学生 — 200 ballda.~Next rank 学生 at 200 XP.
+始 Yo'lni boshlash~始 Start the path
+Davom etish uchun Google bilan kiring. Natijangiz saqlanadi va boshqa qurilmada ham ochiladi.~Sign in with Google to continue. Your progress is saved and opens on your other devices.
+Siz ilova ichidagi brauzerdasiz. Google kirishi bu yerda ishlamasligi mumkin: linkni Chrome yoki Safari’da oching.~You are in an in-app browser. Google sign-in may not work here: open the link in Chrome or Safari.
+Google bilan kirish~Sign in with Google
+Kirolmadingizmi? Linkni nusxalash~Can't sign in? Copy the link
+Link nusxalandi. Chrome yoki Safari’ga qo'ying.~Link copied. Paste it into Chrome or Safari.
+🔒 Maxfiyligingiz himoyada. Google parolingiz ilovaga berilmaydi. Ism va email faqat hisobingizni yuritish va ilovani yaxshilash uchun ishlatiladi: ular sotilmaydi va reklama uchun boshqalarga berilmaydi. Emailingizni faqat ilova muallifi ko'radi. Reytingda faqat ism va ball ko'rinadi, buni Profil bo'limida istalgan payt o'chirib qo'yasiz.~🔒 Your privacy is protected. The app never receives your Google password. Your name and email are used only to run your account and improve the app: they are not sold or passed to others for advertising. Only the app's author sees your email. The leaderboard shows only your name and points, and you can turn this off in Profile at any time.
+Google oynasi ochilmoqda…~Opening Google…
+Ulanmoqda… bir ozdan keyin yana bosing.~Connecting… tap again in a moment.
+Kirish bekor qilindi.~Sign-in cancelled.
+Kirib bo'lmadi. Saytni Chrome yoki Safari’da oching (Telegram va Instagram ichida Google kirishi ishlamaydi).~Sign-in failed. Open the site in Chrome or Safari (Google sign-in does not work inside Telegram or Instagram).
+☁️ Natijangizni saqlang~☁️ Save your progress
+☁️ Hisob~☁️ Account
+Hozir saqlash~Save now
+Saqlandi ☁️~Saved ☁️
+Yuklanmoqda…~Loading…
+Reytingda ko'rinaman~Shown on the leaderboard
+Reytingda ko'rinmayapman~Hidden from the leaderboard
+🏆 Reyting~🏆 Leaderboard
+Hali hech kim yo'q. Birinchi bo'ling!~Nobody yet. Be the first!
+Ism kiritilmagan~No name yet
+Ismni o'zgartirish~Change name
+💬 Taklif va fikrlar~💬 Ideas and feedback
+Tugmani bosing: Telegram tayyor shablon bilan ochiladi. Yozib, yuboring.~Tap a button: Telegram opens with a ready template. Type and send.
+💡 Taklif~💡 Idea
+💬 Fikr~💬 Opinion
+🐞 Xatolik~🐞 Bug
+Mening taklifim:~My idea:
+Mening fikrim:~My opinion:
+Qaysi bo'limda, nima ishlamadi:~Which section, and what did not work:
+Birinchi marta «Start» tugmasi chiqsa, bosing va ilovaga qaytib tugmani yana bir marta bosing.~If you see “Start” the first time, tap it, come back and tap the button again.
+📲 Ilova sifatida o'rnatish~📲 Install as an app
+Bosh ekranda belgi paydo bo'ladi va internetsiz ham ishlaydi.~You get a home screen icon, and it works offline.
+O'rnatish~Install
+iPhone: Safari’da «Ulashish» tugmasi → «Bosh ekranga qo'shish».~iPhone: in Safari tap Share → Add to Home Screen.
+Brauzer menyusida «Ilovani o'rnatish» yoki «Bosh ekranga qo'shish»ni bosing.~In the browser menu choose “Install app” or “Add to Home screen”.
+📲 Samurai'ni o'rnating: bir bosishda ochiladi, internetsiz ham ishlaydi, bepul.~📲 Install Samurai: opens in one tap, works offline, free.
+Vaqt~Time
+Qidiruv~Search`.split('\n')){const [u,e]=l.split('~');DICT.en.set(u.trim(),e.trim())}
 /* sonli matnlar */
 const PAT=[[/^Videolar \((\d+)\)$/,'Videos ($1)','動画（$1）'],[/^Bugun jami:$/,'Total today:','今日の合計：'],[/^(\d+)-bo'lim · (\d+%)$/,'Unit $1 · $2','第$1課 · $2'],[/^(\d+)-bo'lim: mashq turi$/,'Unit $1: exercise type','第$1課：練習の種類'],[/^(\d+)-bo'lim kanjilari$/,'Unit $1 kanji','第$1課の漢字'],[/^(\d+)-bo'limni davom ettirish$/,'Continue unit $1','第$1課を続ける'],[/^(\d+)-bo'limdan yana$/,'Unit $1 again','第$1課をもう一度'],[/^(\d+)-bo'lim$/,'Unit $1','第$1課'],[/^(\d+)–(\d+)-bo'limlar$/,'Units $1–$2','第$1～$2課'],
  [/^Bugungi maqsad: (\d+) \/ (\d+) ball$/,"Today's goal: $1 / $2 XP",'今日の目標：$1 / $2 XP'],[/^続き Davom etish \((\d+) .*\)$/,'続き Resume ($1 left)','続き（残り$1問）'],[/^(\d+) ta savol takrorlash vaqti keldi\.$/,'$1 questions are due.','$1問の復習があります。'],[/^(\d+) daqiqa$/,'$1 min','$1分'],[/^Tanlangan: (\d+) daqiqa$/,'Selected: $1 min','選択：$1分'],
@@ -1282,7 +1398,7 @@ const PAT=[[/^Videolar \((\d+)\)$/,'Videos ($1)','動画（$1）'],[/^Bugun jami
  [/^(.+) darajasigacha (\d+) ball$/,'$2 XP to the next level','次のレベルまで $2 XP'],[/^O'zlashtirildi: (\d+)%$/,'Mastered: $1%','習得：$1%'],[/^Saqlanganlar \((\d+)\)$/,'Saved ($1)','保存（$1）'],
  [/^(\d+) ta chiziq\. 1-chiziqdan boshlang\.$/,'$1 strokes. Start with stroke 1.','$1画。1画目から。'],[/^To'g'ri! Endi (\d+)-chiziq\.$/,'Good! Now stroke $1.','次は$1画目。'],[/^よくできました! (.+)\. \+(\d+) ball$/,'よくできました! +$2 XP','よくできました！+$2 XP'],[/^(.+) · (Hiragana|Katakana|Kanji) · (\d+%)$/,'$2 · $3','$2 · $3']];
 function tr(s){const l=G.lang;if(!l||l==='uz')return s;const k=s.trim();if(!k)return s;
-  let out=DICT[l].get(k);if(out===undefined)for(const [re,e,j] of PAT)if(re.test(k)){out=k.replace(re,l==='en'?e:j);break}
+  let out=DICT[l].get(k);if(out===undefined)for(const [re,e,j] of [...PAT,[/^(.+)-san, kuniga qancha mashq qilasiz\?$/,'$1-san, how much will you practise a day?','$1さん'],[/^Kunlik maqsad: (\d+) ball$/,'Daily goal: $1 XP','$1 XP'],[/^⚔️ (.+), oxirgi qadam$/,'⚔️ $1, one last step','⚔️ $1'],[/^Salom, (.+)!$/,'Hello, $1!','$1'],[/^(\d+) ballingiz hozir faqat shu qurilmada\. .+$/,'Your $1 XP are only on this device. Sign in with Google to have them on phone and laptop.','$1 XP']])if(re.test(k)){out=k.replace(re,l==='en'?e:j);break}
   if(out===undefined){const m=k.match(/^(\S+ · )(.+)$/);if(m&&DICT[l].has(m[2]))out=m[1]+DICT[l].get(m[2])}
   return out===undefined?s:s.replace(k,()=>out)}
 function trTree(root){if(!G.lang||G.lang==='uz')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
